@@ -10,19 +10,19 @@ const prices = {
 const productGalleries = {
   framore: [
     {
-      src: 'framore-1.jpg',
+      src: '1000175602.jpg',
       alt: 'Colección Framore Rubí Cacao: caja negra con fresas, frambuesas y moras bañadas en chocolate'
     },
     {
-      src: 'framore-2.jpg',
+      src: '1000175605.jpg',
       alt: 'Colección Framore Rubí Cacao: frambuesa roja bañada en chocolate oscuro fundido con detalles dorados'
     },
     {
-      src: 'framore-3.jpg',
+      src: '1000175606.jpg',
       alt: 'Colección Framore Rubí Cacao: fresas, frambuesas y moras con chocolate blanco y oscuro y copos dorados'
     },
     {
-      src: 'framore-4.jpg',
+      src: '1000175607.jpg',
       alt: 'Colección Framore Rubí Cacao: frutos con chocolate junto a pizarra y campana de cristal con borde dorado'
     }
   ]
