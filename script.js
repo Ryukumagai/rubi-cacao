@@ -1,0 +1,12 @@
+const WHATSAPP='https://wa.me/573222130526';
+const prices={framore:{5:23000,8:33000,10:39000},doreva:{5:27000,8:38000,10:45000},berrel:{5:25000,8:35000,10:42000}};
+const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n);
+document.querySelectorAll('[data-line-select]').forEach(select=>{select.addEventListener('change',()=>{const line=select.dataset.lineSelect;const price=document.querySelector(`[data-price="${line}"]`);if(price)price.textContent=money(prices[line][select.value]);});});
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===button));const filter=button.dataset.filter;document.querySelectorAll('.product-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.line!==filter;});}));
+document.querySelectorAll('[data-order]').forEach(button=>button.addEventListener('click',()=>{const line=button.dataset.order;const select=document.querySelector(`[data-line-select="${line.toLowerCase()}"]`);const size=select?select.value:'5';const price=prices[line.toLowerCase()][size];const message=`Hola Rubí Cacao, quiero cotizar la línea ${line}, presentación de ${size} unidades (precio de referencia ${money(price)}). Mi empresa es: ____. Cantidad de cajas: ____. Ocasión: ____. Fecha requerida: ____. ¿Me comparten disponibilidad, opciones de empaque y valor para mi pedido?`;window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`,'_blank','noopener');}));
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');}));document.querySelector('#year').textContent=new Date().getFullYear();
+// La portada de bienvenida se desvanece automáticamente; también puede omitirse.
+const intro=document.querySelector('#intro-screen');
+const closeIntro=()=>{if(!intro||intro.classList.contains('is-leaving'))return;intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),1400);};
+const introTimer=window.setTimeout(closeIntro,4200);
+document.querySelector('#intro-skip')?.addEventListener('click',()=>{window.clearTimeout(introTimer);closeIntro();});
