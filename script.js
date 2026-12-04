@@ -29,22 +29,28 @@ const galleries = {
 
 const packagingOptions = [
   {
-    src: "presentacion-rubi-cacao.png",
-    title: "Presentación Rubí Cacao",
+    src: "presentaciones-rubi-cacao.jpg",
+    title: "Presentaciones Rubí Cacao",
     desc: "Selección inspirada en nuestros formatos de regalo, empaques especiales y detalles que acompañan el producto.",
     waText: "Hola Rubí Cacao, quiero conocer más sobre sus opciones de presentación y empaques."
   },
   {
-    src: "presentacion-rubi-cacao.png",
-    title: "Caja tipo maleta y rosas",
-    desc: "Ideal para obsequios memorables: estuche estructurado tipo maleta acompañado de flores y rosas en arreglos especiales.",
-    waText: "Hola Rubí Cacao, quiero cotizar una presentación en caja tipo maleta con rosas."
+    src: "vaso-pequeno.jpg",
+    title: "Vaso pequeño",
+    desc: "Formato compacto y práctico para antojos o detalles puntuales con acabados artesanales de Rubí Cacao.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso pequeño."
   },
   {
-    src: "presentacion-rubi-cacao.png",
-    title: "Vaso domo",
-    desc: "Formato práctico y vistoso con tapa tipo domo para resaltar el acabado artesanal de los frutos cubiertos de chocolate.",
-    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso domo."
+    src: "vaso-grande.jpg",
+    title: "Vaso grande",
+    desc: "Presentación generosa en formato vaso para compartir o disfrutar una mayor selección de frutos bañados en chocolate.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso grande."
+  },
+  {
+    src: "caja-grande.jpg",
+    title: "Caja grande",
+    desc: "Estuche amplio pensado para celebraciones, regalos especiales o entregas con mayor surtido y presencia.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en caja grande."
   }
 ];
 
