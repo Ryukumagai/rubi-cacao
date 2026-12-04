@@ -51,7 +51,18 @@ a {
   text-decoration: none;
 }
 
-/* Pantalla de bienvenida */
+/* Pantalla de bienvenida automática */
+@keyframes intro-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .intro-screen {
   position: fixed;
   inset: 0;
@@ -61,7 +72,7 @@ a {
   place-items: center;
   padding: 2rem;
   text-align: center;
-  transition: opacity 1s ease, visibility 1s ease;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
 }
 
 .intro-screen.is-leaving {
@@ -70,27 +81,24 @@ a {
   pointer-events: none;
 }
 
+.intro-content {
+  animation: intro-reveal 0.9s ease forwards;
+}
+
 .intro-logo {
-  width: min(240px, 60vw);
+  width: min(260px, 65vw);
   margin: 0 auto 1.25rem;
+  border-radius: 12px;
 }
 
 .intro-tagline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   color: var(--gold-bright);
-  margin-bottom: 2rem;
 }
 
-.intro-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-/* Header y logo transparente */
+/* Header y logo */
 .topbar {
   position: sticky;
   top: 0;
@@ -114,6 +122,7 @@ a {
   height: 54px;
   width: auto;
   object-fit: contain;
+  border-radius: 6px;
 }
 
 .main-nav {
@@ -147,8 +156,7 @@ a {
 /* Botones de marca */
 .btn-gold,
 .btn-outline,
-.btn-wine,
-.btn-ghost {
+.btn-wine {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -195,16 +203,6 @@ a {
 .btn-wine:hover {
   background: var(--wine-hover);
   border-color: var(--gold);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--cream-muted);
-  border: 1px solid transparent;
-}
-
-.btn-ghost:hover {
-  color: var(--cream);
 }
 
 /* Hero */
