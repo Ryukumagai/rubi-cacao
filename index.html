@@ -3,77 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rubí Cacao — Pedidos Especiales y Empaques</title>
+  <title>Rubí Cacao — Chocolatería Artesanal y Frutos Rojos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- SECCIÓN PEDIDOS ESPECIALES -->
-  <section id="pedidos-especiales" class="pedidos-especiales">
-    <div class="bg-slideshow" aria-hidden="true">
-      <div class="bg-slide active" style="background-image: url('img/fondo-pedidos-especiales.jpg');"></div>
-      <div class="bg-slide" style="background-image: url('img/fondo-pedidos-especiales2.jpg');"></div>
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div id="intro-screen" class="intro-screen" aria-hidden="false">
+    <div class="intro-box">
+      <span class="intro-tag">Chocolatería Artesanal</span>
+      <h1>Rubí Cacao</h1>
+      <p>Frutos rojos bañados en chocolate blanco y oscuro con detalles de alta repostería.</p>
+      <button type="button" id="btn-entrar-intro" class="btn-primario">Explorar catálogo</button>
     </div>
+  </div>
 
-    <div class="pedidos-overlay"></div>
+  <!-- ENCABEZADO Y NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo">
+        <span class="brand-name">Rubí Cacao</span>
+        <span class="brand-sub">Regalos que dejan huella</span>
+      </a>
 
-    <div class="pedidos-contenido">
-      <h2>Pedidos Especiales</h2>
-      <p>Creamos composiciones personalizadas con frutos rojos, cacao y detalles especiales para tus eventos o regalos corporativos.</p>
-      <a href="#contacto" class="btn-pedido">Solicitar pedido especial</a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#pedidos-especiales">Pedidos Especiales</a>
+        <a href="#empaques-acompanamientos">Empaques</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a href="#contacto" class="btn-header-cta">Pedir por WhatsApp</a>
     </div>
-  </section>
+  </header>
 
-  <!-- SECCIÓN EMPAQUES Y ACOMPAÑAMIENTOS -->
-  <section id="empaques-acompanamientos" class="empaques-section">
-    <div class="empaques-header">
-      <h2>Empaques y Acompañamientos</h2>
-      <p>Elige la presentación ideal para sorprender: desde cajas especiales hasta vasos tipo domo.</p>
-    </div>
+  <main>
+    <!-- HERO PRINCIPAL -->
+    <section id="inicio" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">Edición Artesanal · COP</span>
+          <h2>Fresas, frambuesas y zarzamoras cubiertas en cacao</h2>
+          <p>
+            Elaboramos creaciones en nuestras líneas <strong>Framore</strong>, <strong>Doréva</strong> y <strong>Berrel</strong>
+            en presentaciones de 5, 8 y 10 unidades, con acabados en chocolate blanco, chocolate oscuro, maní,
+            perlas y polvos nacarados plateados y morados.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-primario">Ver líneas y precios</a>
+            <a href="#pedidos-especiales" class="btn-secundario">Pedidos especiales</a>
+          </div>
+        </div>
 
-    <div class="empaques-grid">
-      <article class="empaque-card">
-        <div class="empaque-img-wrap">
-          <img src="img/presentaciones-rubi-cacao.jpg" alt="Presentaciones Rubí Cacao" />
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="img/presentaciones-rubi-cacao.jpg" alt="Presentaciones artesanales de Rubí Cacao" />
+          </div>
         </div>
-        <div class="empaque-info">
-          <h3>Presentaciones Rubí Cacao</h3>
-          <p>Selección especial de nuestra línea artesanal con acabados de marca.</p>
-        </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="empaque-card">
-        <div class="empaque-img-wrap">
-          <img src="img/vaso-pequeno.jpg" alt="Vaso pequeño tipo domo" />
+    <!-- CATÁLOGO FILTRABLE -->
+    <section id="catalogo" class="catalogo-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Colección Principal</span>
+          <h2>Nuestras Líneas de Producto</h2>
+          <p>Filtra por línea y elige la presentación de 5, 8 o 10 unidades para armar tu pedido al instante.</p>
         </div>
-        <div class="empaque-info">
-          <h3>Vaso Pequeño</h3>
-          <p>Formato compacto tipo domo, práctico y delicado para un detalle rápido.</p>
-        </div>
-      </article>
 
-      <article class="empaque-card">
-        <div class="empaque-img-wrap">
-          <img src="img/caja-grande.jpg" alt="Caja grande Rubí Cacao" />
+        <div class="filter-bar" role="tablist" aria-label="Filtrar líneas de producto">
+          <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="filter-btn" data-filter="framore">Framore</button>
+          <button type="button" class="filter-btn" data-filter="doreva">Doréva</button>
+          <button type="button" class="filter-btn" data-filter="berrel">Berrel</button>
         </div>
-        <div class="empaque-info">
-          <h3>Caja Grande</h3>
-          <p>Presentación amplia ideal para compartir o acompañar con detalles especiales.</p>
-        </div>
-      </article>
 
-      <article class="empaque-card">
-        <div class="empaque-img-wrap">
-          <img src="img/vaso-grande.jpg" alt="Vaso grande tipo domo" />
-        </div>
-        <div class="empaque-info">
-          <h3>Vaso Grande</h3>
-          <p>Presentación generosa tipo domo con gran presencia visual.</p>
-        </div>
-      </article>
-    </div>
-  </section>
+        <div id="catalogo-grid" class="catalogo-grid"></div>
+      </div>
+    </section>
 
-  <script src="script.js"></script>
-</body>
-</html>
+    <!-- SECCIÓN PEDIDOS ESPECIALES CON FONDO INTERCAMBIABLE -->
+    <section id="pedidos-especiales" class="pedidos-especiales">
+      <div class="bg-slideshow" aria-hidden="true">
+        <div class="bg-slide active" style="background-image: url('img/fondo-pedidos-especiales.jpg');"></div>
+        <div class="bg-slide" style="background-image: url('img/fondo-pedidos-especiales2.jpg');"></div>
+      </div>
+
+      <div class="pedidos-overlay"></div>
+
+      <div class="container pedidos-contenido">
+        <span class="pedidos-tag">Eventos, aniversarios y regalos corporativos</span>
+        <h2>Pedidos Especiales</h2>
+        <p>
+          Diseñamos arreglos y cajas personalizadas con frutos rojos seleccionados, chocolates artesanales,
+          rosas y acabados a medida. Alternamos nuestros escenarios de inspiración para mostrarte el estilo
+          de cada ocasión.
+        </p>
+        <div class="pedidos-actions">
+          <button type="button" id="btn-cambiar-fondo" class="btn-secundario-light">Cambiar fondo ahora</button>
+          <a href="#contacto" class="btn-primario">Cotizar pedido especial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN EMPAQUES Y ACOMPAÑAMIENTOS -->
+    <section id="empaques-acompanamientos" class="empaques-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Detalles de Presentación</span>
+          <h2>Empaques y Acompañamientos</h2>
+          <p>Conoce las opciones de empaque disponibles para acompañar o presentar tus productos Rubí Cacao.</p>
+        </div>
+
+        <div class="empaques-grid">
+          <article class="empaque-card">
+            <div class="empaque-img-wrap">
+              <img src="img/presentaciones-rubi-cacao.jpg" alt="Presentaciones Rubí Cacao" />
+            </div>
+            <div class="empaque-info">
+              <h3>Presentaciones Rubí Cacao</h3>
+              <p>Surtimiento especial de la casa con estética de regalo y acabados artesanales.</p>
+            </div>
+          </article>
+
+          <article class="empaque-card">
+            <div class="empaque-img-wrap">
+              <img src="img/vaso-pequeno.jpg" alt="Vaso pequeño tipo domo Rubí Cacao" />
+            </div>
+            <div class="empaque-info">
+              <h3>Vaso Pequeño</h3>
+              <p>Vaso tipo domo compacto y práctico, ideal para un detalle dulce en cualquier momento.</p>
+            </div>
+          </article>
+
+          <article class="empaque-card">
+            <div class="empaque-img-wrap">
+              <img src="img/caja-grande.jpg" alt="Caja grande Rubí Cacao" />
+            </div>
+            <div class="empaque-info">
+              <h3>Caja Grande</h3>
+              <p>Caja amplia pensada para celebraciones, compartir o integrar flores y detalles especiales.</p>
+            </div>
+          </article>
+
+          <article class="empaque-card">
+            <div class="empaque-img-wrap">
+              <img src="img/vaso-grande.jpg" alt="Vaso grande tipo domo Rubí Cacao" />
+            </div>
+            <div class="empaque-info">
+              <h3>Vaso Grande</h3>
+              <p>Presentación generosa en vaso tipo domo con gran impacto visual.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDO DIRECTO POR WHATSAPP -->
+    <section id="contacto" class="contacto-section">
+      <div class="container contacto-grid">
+        <div class="contacto-info">
+          <span class="section-kicker">Pedido Rápido</span>
+          <h2>Haz tu pedido por WhatsApp</h2>
+          <p>
+            Selecciona un producto del catálogo o completa este formulario y enviaremos tu solicitud
+            directamente a nuestro WhatsApp con el detalle de la presentación y el valor en COP.
+          </p>
+          <ul class="contacto-highlights">
+            <li>Presentaciones de 5, 8 y 10 unidades</li>
+            <li>Personalización para fechas y eventos especiales</li>
+            <li>Atención ágil y confirmación directa</li>
+          </ul>
+        </div>
+
+        <form id="whatsapp-form" class="whatsapp-form">
+          <div class="form-group">
+            <label for="cliente-nombre">Tu nombre</label>
+            <input type="text" id="cliente-nombre" name="nombre" placeholder="Ej. Valentina Gómez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="producto-select">Línea o presentación</label>
+            <select id="producto-select" name="producto">
+              <option value="Framore (5 unidades) — $38.000 COP">Framore (5 unidades) — $38.000 COP</option>
+              <option value="Framore (8 unidades) — $56.000 COP">Framore (8 unidades) — $56.000 COP</option>
+              <option value="Framore (10 unidades) — $68.000 COP">Framore (10 unidades) — $68.000 COP</option>
+              <option value="Doréva (5 unidades) — $40.000 COP">Doréva (5 unidades) — $40.000 COP</option>
+              <option value="Doréva (8 unidades) — $59.000 COP">Doréva (8 unidades) — $59.000 COP</option>
+              <option value="Doréva (10 unidades) — $72.000 COP">Doréva (10 unidades) — $72.000 COP</option>
+              <option value="Berrel (5 unidades) — $42.000 COP">Berrel (5 unidades) — $42.000 COP</option>
+              <option value="Berrel (8 unidades) — $62.000 COP">Berrel (8 unidades) — $62.000 COP</option>
+              <option value="Berrel (10 unidades) — $76.000 COP" selected>Berrel (10 unidades) — $76.000 COP</option>
+              <option value="Pedido Especial Personalizado">Pedido Especial Personalizado</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="empaque-select">Empaque / Acompañamiento preferido</label>
+            <select id="empaque-select" name="empaque">
+              <option value="Presentaciones Rubí Cacao">Presentaciones Rubí Cacao</option>
+              <option value="Vaso Pequeño">Vaso Pequeño</option>
+              <option value="Caja Grande">Caja Grande</option>
+              <option value="Vaso Grande">Vaso Grande</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notas-pedido">Notas
