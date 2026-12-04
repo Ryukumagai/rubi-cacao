@@ -602,7 +602,7 @@ a {
 
 .packaging-tags {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
@@ -613,14 +613,31 @@ a {
 }
 
 .corporate-box {
+  position: relative;
   max-width: 900px;
   margin: 0 auto;
   padding: clamp(3rem, 6vw, 5rem) 2.5rem;
   text-align: center;
   border-radius: 24px;
-  background: linear-gradient(145deg, #281419 0%, var(--ink-soft) 100%);
+  overflow: hidden;
+  background-color: var(--ink-soft);
+  background-size: cover;
+  background-position: center;
   border: 1px solid var(--border-gold);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.corporate-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(16, 14, 12, 0.84) 0%, rgba(40, 20, 25, 0.82) 100%);
+  z-index: 0;
+}
+
+.corporate-box-content {
+  position: relative;
+  z-index: 1;
 }
 
 .corporate-box h2 {
