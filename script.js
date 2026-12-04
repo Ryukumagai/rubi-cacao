@@ -1,234 +1,390 @@
-document.addEventListener("DOMContentLoaded", () => {
-  /* ==========================================
-     1. PANTALLA DE BIENVENIDA (INTRO)
-     ========================================== */
-  const introScreen = document.getElementById("intro-screen");
-  const btnEntrarIntro = document.getElementById("btn-entrar-intro");
+const WHATSAPP = "https://wa.me/573222130526";
 
-  const ocultarIntro = () => {
-    if (!introScreen) return;
-    introScreen.classList.add("is-hidden");
-    introScreen.setAttribute("aria-hidden", "true");
+const prices = {
+  framore: { 5: 23000, 8: 33000, 12: 45000 },
+  doreva:  { 5: 27000, 8: 37000, 12: 52000 },
+  berrel:  { 5: 25000, 8: 35000, 12: 48000 }
+};
+
+const galleries = {
+  framore: [
+    { src: "framore1.jpg", caption: "Framore — Presentación 1" },
+    { src: "framore2.jpg", caption: "Framore — Presentación 2" },
+    { src: "framore3.jpg", caption: "Framore — Presentación 3" },
+    { src: "framore4.jpg", caption: "Framore — Presentación 4" }
+  ],
+  doreva: [
+    { src: "doreva-1.jpg", caption: "Doreva — Reserva de cacao y destellos dorados" },
+    { src: "doreva-2.jpg", caption: "Doreva — Acabado de alta gala" },
+    { src: "doreva-3.jpg", caption: "Doreva — Selección exclusiva" },
+    { src: "doreva-4.jpg", caption: "Doreva — Detalle interior" }
+  ],
+  berrel: [
+    { src: "berrel-1.jpg", caption: "Berrel — Frutos en chocolate con decoraciones de autor" },
+    { src: "berrel-2.jpg", caption: "Berrel — Lustre metálico" },
+    { src: "berrel-3.jpg", caption: "Berrel — Presentación creativa" },
+    { src: "berrel-4.jpg", caption: "Berrel — Detalle de texturas" }
+  ]
+};
+
+const packagingOptions = [
+  {
+    src: "presentacion-rubi-cacao.png",
+    title: "Presentación Rubí Cacao",
+    desc: "Selección inspirada en nuestros formatos de regalo, empaques especiales y detalles que acompañan el producto.",
+    waText: "Hola Rubí Cacao, quiero conocer más sobre sus opciones de presentación y empaques."
+  },
+  {
+    src: "presentacion-rubi-cacao.png",
+    title: "Caja tipo maleta y rosas",
+    desc: "Ideal para obsequios memorables: estuche estructurado tipo maleta acompañado de flores y rosas en arreglos especiales.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en caja tipo maleta con rosas."
+  },
+  {
+    src: "presentacion-rubi-cacao.png",
+    title: "Vaso domo",
+    desc: "Formato práctico y vistoso con tapa tipo domo para resaltar el acabado artesanal de los frutos cubiertos de chocolate.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso domo."
+  }
+];
+
+function formatCOP(value) {
+  return "$ " + Number(value).toLocaleString("es-CO");
+}
+
+function buildWhatsAppURL(line, qty, price) {
+  const lineNames = {
+    framore: "Framore",
+    doreva: "Doreva",
+    berrel: "Berrel"
+  };
+  const label = lineNames[line] || line;
+  const text =
+    "Hola Rubí Cacao, quiero cotizar la línea " +
+    label +
+    " en presentación de " +
+    qty +
+    " unidades (" +
+    formatCOP(price) +
+    ").";
+  return WHATSAPP + "?text=" + encodeURIComponent(text);
+}
+
+/* Pantalla de bienvenida automática con transición entre imágenes */
+function initIntroScreen() {
+  const screen = document.getElementById("intro-screen");
+  if (!screen) return;
+
+  const slide1 = document.getElementById("intro-slide-1");
+  const slide2 = document.getElementById("intro-slide-2");
+
+  setTimeout(() => {
+    if (slide1) slide1.classList.remove("is-active");
+    if (slide2) slide2.classList.add("is-active");
+  }, 1600);
+
+  const dismiss = () => {
+    if (screen.classList.contains("is-leaving")) return;
+    screen.classList.add("is-leaving");
+    screen.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      screen.style.display = "none";
+    }, 950);
   };
 
-  if (btnEntrarIntro) {
-    btnEntrarIntro.addEventListener("click", ocultarIntro);
-  }
+  setTimeout(dismiss, 3800);
+}
 
-  setTimeout(ocultarIntro, 4500);
+/* Menú de navegación móvil */
+function initMobileNav() {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+  if (!toggle || !nav) return;
 
-  /* ==========================================
-     2. CAMBIO DE FONDO EN PEDIDOS ESPECIALES
-     ========================================== */
-  const slides = document.querySelectorAll("#pedidos-especiales .bg-slide");
-  const btnCambiarFondo = document.getElementById("btn-cambiar-fondo");
-  let slideIndex = 0;
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
 
-  const siguienteFondo = () => {
-    if (slides.length < 2) return;
-    slides[slideIndex].classList.remove("active");
-    slideIndex = (slideIndex + 1) % slides.length;
-    slides[slideIndex].classList.add("active");
-  };
-
-  if (slides.length >= 2) {
-    setInterval(siguienteFondo, 4500);
-  }
-
-  if (btnCambiarFondo) {
-    btnCambiarFondo.addEventListener("click", siguienteFondo);
-  }
-
-  /* ==========================================
-     3. CATÁLOGO DE LÍNEAS (FRAMORE, DORÉVA, BERREL)
-     ========================================== */
-  const WHATSAPP_NUMERO = "573000000000";
-
-  const lineasProducto = [
-    {
-      id: "framore",
-      nombre: "Framore",
-      etiqueta: "Línea Framore",
-      imagen: "framore1.jpg",
-      descripcion: "Frutos rojos seleccionados con cobertura artesanal en chocolate blanco y oscuro.",
-      precios: {
-        5: 38000,
-        8: 56000,
-        10: 68000
-      }
-    },
-    {
-      id: "doreva",
-      nombre: "Doréva",
-      etiqueta: "Línea Doréva",
-      imagen: "doreva-1.jpg",
-      descripcion: "Combinación de fresas y frambuesas cubiertas en chocolate con detalles dorados y perlados.",
-      precios: {
-        5: 40000,
-        8: 59000,
-        10: 72000
-      }
-    },
-    {
-      id: "berrel",
-      nombre: "Berrel",
-      etiqueta: "Línea Berrel",
-      imagen: "berrel-1.jpg",
-      descripcion: "Zarzamoras y frambuesas en chocolate blanco y oscuro con maní, perlas y polvos plateado y morado.",
-      precios: {
-        5: 42000,
-        8: 62000,
-        10: 76000
-      }
-    }
-  ];
-
-  const catalogoGrid = document.getElementById("catalogo-grid");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const productoSelect = document.getElementById("producto-select");
-
-  const formatoCOP = (valor) =>
-    new Intl.NumberFormat("es-CO", {
-      style: "currency",
-      currency: "COP",
-      maximumFractionDigits: 0
-    }).format(valor);
-
-  const renderCatalogo = (filtro = "todos") => {
-    if (!catalogoGrid) return;
-    catalogoGrid.innerHTML = "";
-
-    const filtrados =
-      filtro === "todos"
-        ? lineasProducto
-        : lineasProducto.filter((item) => item.id === filtro);
-
-    filtrados.forEach((producto) => {
-      const unidadesDefault = 10;
-      const precioInicial = producto.precios[unidadesDefault];
-
-      const card = document.createElement("article");
-      card.className = "producto-card";
-      card.dataset.selectedUnits = unidadesDefault;
-
-      card.innerHTML = `
-        <div>
-          <div class="empaque-img-wrap" style="border-radius: 12px; margin-bottom: 14px;">
-            <img src="${producto.imagen}" alt="${producto.nombre} Rubí Cacao" />
-          </div>
-          <div class="producto-top">
-            <span class="producto-linea">${producto.etiqueta}</span>
-            <span class="producto-precio">${formatoCOP(precioInicial)} COP</span>
-          </div>
-          <h3>${producto.nombre}</h3>
-          <p>${producto.descripcion}</p>
-        </div>
-
-        <div>
-          <div class="presentaciones-selector" role="group" aria-label="Presentaciones de ${producto.nombre}">
-            ${[5, 8, 10]
-              .map(
-                (u) => `
-              <button
-                type="button"
-                class="unit-btn ${u === unidadesDefault ? "is-selected" : ""}"
-                data-units="${u}"
-                data-price="${producto.precios[u]}"
-              >
-                ${u} und.
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-
-          <button
-            type="button"
-            class="btn-primario btn-full pedir-linea-btn"
-            style="margin-top: 12px;"
-            data-nombre="${producto.nombre}"
-          >
-            Pedir ${producto.nombre} (${unidadesDefault} und.)
-          </button>
-        </div>
-      `;
-
-      card.querySelectorAll(".unit-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          card.querySelectorAll(".unit-btn").forEach((b) => b.classList.remove("is-selected"));
-          btn.classList.add("is-selected");
-
-          const unidades = Number(btn.dataset.units);
-          const precio = Number(btn.dataset.price);
-          card.dataset.selectedUnits = unidades;
-
-          const precioEl = card.querySelector(".producto-precio");
-          const pedirBtn = card.querySelector(".pedir-linea-btn");
-
-          if (precioEl) precioEl.textContent = `${formatoCOP(precio)} COP`;
-          if (pedirBtn) pedirBtn.textContent = `Pedir ${producto.nombre} (${unidades} und.)`;
-        });
-      });
-
-      const pedirBtn = card.querySelector(".pedir-linea-btn");
-      if (pedirBtn && productoSelect) {
-        pedirBtn.addEventListener("click", () => {
-          const unidades = Number(card.dataset.selectedUnits || 10);
-          const precio = producto.precios[unidades];
-          const opcionTexto = `${producto.nombre} (${unidades} unidades) — ${formatoCOP(precio)} COP`;
-
-          const coincide = Array.from(productoSelect.options).find(
-            (opt) => opt.value.toLowerCase() === opcionTexto.toLowerCase()
-          );
-
-          if (coincide) {
-            productoSelect.value = coincide.value;
-          } else {
-            productoSelect.add(new Option(opcionTexto, opcionTexto, true, true));
-          }
-
-          document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
-        });
-      }
-
-      catalogoGrid.appendChild(card);
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
     });
-  };
+  });
+}
 
-  filterButtons.forEach((btn) => {
+/* Gestión de carruseles y botones individuales de cantidad */
+const carouselStates = {};
+
+function initCarouselsAndQuantityButtons() {
+  document.querySelectorAll(".product-card").forEach((card) => {
+    const line = card.dataset.line;
+    const photos = galleries[line] || [];
+    const priceEl = card.querySelector("[data-price]");
+    const orderBtn = card.querySelector("[data-order]");
+    const qtyGroup = card.querySelector(`[data-line-qty="${line}"]`);
+    const qtyButtons = qtyGroup ? qtyGroup.querySelectorAll(".qty-btn") : [];
+
+    let currentQty = 5;
+
+    const updatePrice = () => {
+      if (!priceEl) return;
+      const linePrices = prices[line] || {};
+      const amount = linePrices[currentQty] || 0;
+      priceEl.textContent = formatCOP(amount);
+    };
+
+    qtyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        qtyButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentQty = Number(btn.dataset.qty) || 5;
+        updatePrice();
+      });
+    });
+
+    if (orderBtn) {
+      orderBtn.addEventListener("click", () => {
+        const linePrices = prices[line] || {};
+        const amount = linePrices[currentQty] || 0;
+        const url = buildWhatsAppURL(line, currentQty, amount);
+        window.open(url, "_blank", "noopener");
+      });
+    }
+
+    const carousel = card.querySelector(".carousel");
+    if (!carousel || !photos.length) return;
+
+    const img = carousel.querySelector(".carousel-img");
+    const prevBtn = carousel.querySelector(".carousel-btn.prev");
+    const nextBtn = carousel.querySelector(".carousel-btn.next");
+    const counter = carousel.querySelector(".carousel-counter");
+
+    carouselStates[line] = { index: 0, photos };
+
+    // Creamos los puntos dinámicamente si hay más de una foto
+    const dotsWrap = carousel.querySelector(".carousel-dots");
+    const dots = [];
+    if (dotsWrap && photos.length > 1) {
+      dotsWrap.innerHTML = "";
+      photos.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Ver foto " + (idx + 1));
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setSlide(line, idx);
+        });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    function setSlide(targetLine, newIndex) {
+      const linePhotos = carouselStates[targetLine]?.photos || [];
+      const total = linePhotos.length;
+      if (total === 0) return;
+      const target = ((newIndex % total) + total) % total;
+      carouselStates[targetLine].index = target;
+
+      if (img) {
+        img.classList.add("is-fading");
+        setTimeout(() => {
+          img.src = linePhotos[target].src;
+          img.alt = linePhotos[target].caption;
+          img.classList.remove("is-fading");
+        }, 140);
+      }
+
+      if (counter) {
+        counter.textContent = (target + 1) + " / " + total;
+      }
+
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === target));
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSlide(line, carouselStates[line].index - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSlide(line, carouselStates[line].index + 1);
+      });
+    }
+
+    if (img) {
+      img.addEventListener("click", () => {
+        openLightbox(line, carouselStates[line].index);
+      });
+    }
+
+    updatePrice();
+  });
+}
+
+/* Galería interactiva de empaques y acompañamientos */
+function initPackagingGallery() {
+  const img = document.getElementById("packaging-img");
+  const titleEl = document.getElementById("packaging-title");
+  const descEl = document.getElementById("packaging-desc");
+  const counterEl = document.getElementById("packaging-counter");
+  const prevBtn = document.getElementById("packaging-prev");
+  const nextBtn = document.getElementById("packaging-next");
+  const waLink = document.getElementById("packaging-wa");
+  const tagButtons = document.querySelectorAll("#packaging-tags .qty-btn");
+
+  if (!img || !packagingOptions.length) return;
+
+  let currentIdx = 0;
+
+  function renderPack(idx) {
+    const total = packagingOptions.length;
+    currentIdx = ((idx % total) + total) % total;
+    const item = packagingOptions[currentIdx];
+
+    img.classList.add("is-fading");
+    setTimeout(() => {
+      img.src = item.src;
+      img.alt = item.title;
+      img.classList.remove("is-fading");
+    }, 140);
+
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.desc;
+    if (counterEl) counterEl.textContent = (currentIdx + 1) + " / " + total;
+    if (waLink) {
+      waLink.href = WHATSAPP + "?text=" + encodeURIComponent(item.waText);
+    }
+
+    tagButtons.forEach((btn, i) => {
+      btn.classList.toggle("active", i === currentIdx);
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => renderPack(currentIdx - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => renderPack(currentIdx + 1));
+
+  tagButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderCatalogo(btn.dataset.filter);
+      const idx = Number(btn.dataset.packIndex) || 0;
+      renderPack(idx);
     });
   });
 
-  renderCatalogo("todos");
+  renderPack(0);
+}
 
-  /* ==========================================
-     4. ENVÍO DEL FORMULARIO POR WHATSAPP
-     ========================================== */
-  const whatsappForm = document.getElementById("whatsapp-form");
+/* Funcionalidad del visor de imágenes ampliado (Lightbox) */
+let lightboxLine = null;
+let lightboxIndex = 0;
 
-  if (whatsappForm) {
-    whatsappForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+function initLightbox() {
+  const modal = document.getElementById("photo-lightbox");
+  if (!modal) return;
 
-      const nombre = document.getElementById("cliente-nombre")?.value.trim() || "";
-      const producto = document.getElementById("producto-select")?.value || "";
-      const empaque = document.getElementById("empaque-select")?.value || "";
-      const notas = document.getElementById("notas-pedido")?.value.trim() || "Sin notas adicionales";
+  const img = modal.querySelector(".lightbox-img");
+  const caption = modal.querySelector(".lightbox-caption");
+  const counter = modal.querySelector(".lightbox-counter");
+  const prevBtn = modal.querySelector(".lightbox-prev");
+  const nextBtn = modal.querySelector(".lightbox-next");
+  const quoteBtn = modal.querySelector(".lightbox-quote");
 
-      const mensaje = [
-        "Hola *Rubí Cacao*, quiero hacer un pedido:",
-        `• *Nombre:* ${nombre}`,
-        `• *Selección:* ${producto}`,
-        `• *Presentación:* ${empaque}`,
-        `• *Notas:* ${notas}`
-      ].join("\n");
+  function render() {
+    const photos = galleries[lightboxLine] || [];
+    if (!photos.length) return;
+    lightboxIndex = ((lightboxIndex % photos.length) + photos.length) % photos.length;
+    const item = photos[lightboxIndex];
 
-      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    if (img) {
+      img.src = item.src;
+      img.alt = item.caption;
+    }
+    if (caption) caption.textContent = item.caption;
+    if (counter) counter.textContent = (lightboxIndex + 1) + " / " + photos.length;
+  }
+
+  window.openLightbox = function (line, index) {
+    lightboxLine = line;
+    lightboxIndex = index || 0;
+    render();
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  modal.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+    el.addEventListener("click", close);
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      lightboxIndex -= 1;
+      render();
     });
   }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      lightboxIndex += 1;
+      render();
+    });
+  }
+
+  if (quoteBtn) {
+    quoteBtn.addEventListener("click", () => {
+      const activeCard = document.querySelector(`.product-card[data-line="${lightboxLine}"]`);
+      const activeBtn = activeCard ? activeCard.querySelector(".qty-btn.active") : null;
+      const qty = activeBtn ? Number(activeBtn.dataset.qty) || 5 : 5;
+      const amount = (prices[lightboxLine] && prices[lightboxLine][qty]) || 0;
+      const url = buildWhatsAppURL(lightboxLine, qty, amount);
+      window.open(url, "_blank", "noopener");
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") {
+      lightboxIndex -= 1;
+      render();
+    }
+    if (e.key === "ArrowRight") {
+      lightboxIndex += 1;
+      render();
+    }
+  });
+}
+
+/* Activación de la animación en el botón de WhatsApp */
+function initWhatsAppPulse() {
+  const fab = document.querySelector(".whatsapp-float");
+  if (!fab) return;
+  fab.classList.add("is-pulsing");
+}
+
+/* Actualización automática del año en el pie de página */
+function initYear() {
+  const el = document.getElementById("year");
+  if (el) el.textContent = String(new Date().getFullYear());
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initIntroScreen();
+  initMobileNav();
+  initCarouselsAndQuantityButtons();
+  initPackagingGallery();
+  initLightbox();
+  initWhatsAppPulse();
+  initYear();
 });
