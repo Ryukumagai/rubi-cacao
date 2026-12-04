@@ -27,6 +27,27 @@ const galleries = {
   ]
 };
 
+const packagingOptions = [
+  {
+    src: "presentacion-rubi-cacao.png",
+    title: "Presentación Rubí Cacao",
+    desc: "Selección inspirada en nuestros formatos de regalo, empaques especiales y detalles que acompañan el producto.",
+    waText: "Hola Rubí Cacao, quiero conocer más sobre sus opciones de presentación y empaques."
+  },
+  {
+    src: "presentacion-rubi-cacao.png",
+    title: "Caja tipo maleta y rosas",
+    desc: "Ideal para obsequios memorables: estuche estructurado tipo maleta acompañado de flores y rosas en arreglos especiales.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en caja tipo maleta con rosas."
+  },
+  {
+    src: "presentacion-rubi-cacao.png",
+    title: "Vaso domo",
+    desc: "Formato práctico y vistoso con tapa tipo domo para resaltar el acabado artesanal de los frutos cubiertos de chocolate.",
+    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso domo."
+  }
+];
+
 function formatCOP(value) {
   return "$ " + Number(value).toLocaleString("es-CO");
 }
@@ -139,10 +160,11 @@ function initCarouselsAndQuantityButtons() {
     const prevBtn = carousel.querySelector(".carousel-btn.prev");
     const nextBtn = carousel.querySelector(".carousel-btn.next");
     const counter = carousel.querySelector(".carousel-counter");
-    const dotsWrap = carousel.querySelector(".carousel-dots");
 
     carouselStates[line] = { index: 0, photos };
 
+    // Creamos los puntos dinámicamente si hay más de una foto
+    const dotsWrap = carousel.querySelector(".carousel-dots");
     const dots = [];
     if (dotsWrap && photos.length > 1) {
       dotsWrap.innerHTML = "";
@@ -205,6 +227,58 @@ function initCarouselsAndQuantityButtons() {
 
     updatePrice();
   });
+}
+
+/* Galería interactiva de empaques y acompañamientos */
+function initPackagingGallery() {
+  const img = document.getElementById("packaging-img");
+  const titleEl = document.getElementById("packaging-title");
+  const descEl = document.getElementById("packaging-desc");
+  const counterEl = document.getElementById("packaging-counter");
+  const prevBtn = document.getElementById("packaging-prev");
+  const nextBtn = document.getElementById("packaging-next");
+  const waLink = document.getElementById("packaging-wa");
+  const tagButtons = document.querySelectorAll("#packaging-tags .qty-btn");
+
+  if (!img || !packagingOptions.length) return;
+
+  let currentIdx = 0;
+
+  function renderPack(idx) {
+    const total = packagingOptions.length;
+    currentIdx = ((idx % total) + total) % total;
+    const item = packagingOptions[currentIdx];
+
+    img.classList.add("is-fading");
+    setTimeout(() => {
+      img.src = item.src;
+      img.alt = item.title;
+      img.classList.remove("is-fading");
+    }, 140);
+
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.desc;
+    if (counterEl) counterEl.textContent = (currentIdx + 1) + " / " + total;
+    if (waLink) {
+      waLink.href = WHATSAPP + "?text=" + encodeURIComponent(item.waText);
+    }
+
+    tagButtons.forEach((btn, i) => {
+      btn.classList.toggle("active", i === currentIdx);
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => renderPack(currentIdx - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => renderPack(currentIdx + 1));
+
+  tagButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.packIndex) || 0;
+      renderPack(idx);
+    });
+  });
+
+  renderPack(0);
 }
 
 /* Funcionalidad del visor de imágenes ampliado (Lightbox) */
@@ -309,6 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initIntroScreen();
   initMobileNav();
   initCarouselsAndQuantityButtons();
+  initPackagingGallery();
   initLightbox();
   initWhatsAppPulse();
   initYear();
