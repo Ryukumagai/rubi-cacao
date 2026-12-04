@@ -97,7 +97,7 @@ a {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   transform: scale(1.06);
   transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
@@ -116,7 +116,7 @@ a {
   color: var(--gold-bright);
 }
 
-/* Header estilizado para asegurar transparencia del logo */
+/* Header y manejo de transparencia del logo */
 .topbar {
   position: sticky;
   top: 0;
@@ -148,6 +148,7 @@ a {
   width: auto;
   object-fit: contain;
   display: block;
+  background: transparent;
 }
 
 .main-nav {
@@ -178,7 +179,7 @@ a {
   background: var(--gold);
 }
 
-/* Botones refinados de interacción visual */
+/* Botones refinados con interactividad visual */
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -216,7 +217,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: 1px solid rgba(215, 180, 106, 0.4);
+  border: 1px solid rgba(215, 180, 106, 0.45);
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(116, 29, 45, 0.35);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -227,15 +228,15 @@ a {
 .btn-quote::after {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(234, 208, 147, 0.25), transparent);
   transform: translateX(-100%);
-  transition: transform 0.6s ease;
+  transition: transform 0.65s ease;
 }
 
 .btn-quote:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(116, 29, 45, 0.5);
+  box-shadow: 0 10px 26px rgba(116, 29, 45, 0.55);
   border-color: var(--gold);
 }
 
@@ -247,12 +248,17 @@ a {
   transform: translateY(0);
 }
 
-/* Hero limpio */
+/* Hero preparado para imagen de fondo pendiente */
 .hero {
-  max-width: 860px;
-  margin: 0 auto;
+  position: relative;
+  width: 100%;
   padding: clamp(5rem, 11vw, 8rem) 1.5rem 5rem;
   text-align: center;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
 }
 
 .eyebrow {
@@ -435,10 +441,10 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  background: rgba(0,0,0,0.15);
+  background: rgba(0, 0, 0, 0.15);
   padding: 1.25rem;
   border-radius: 14px;
-  border: 1px solid rgba(255,255,255,0.03);
+  border: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 .control-label {
@@ -494,7 +500,7 @@ a {
   border-radius: 24px;
   background: linear-gradient(145deg, #281419 0%, var(--ink-soft) 100%);
   border: 1px solid var(--border-gold);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
 .corporate-box h2 {
@@ -540,7 +546,7 @@ a {
   border-radius: 20px;
   padding: 1.5rem;
   text-align: center;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
 }
 
 .lightbox-img {
@@ -608,7 +614,7 @@ a {
   font-weight: 600;
 }
 
-/* Botón flotante de WhatsApp con latido dorado */
+/* Botón flotante de WhatsApp */
 @keyframes whatsapp-heartbeat {
   0%, 100% {
     transform: scale(1);
@@ -697,9 +703,5 @@ a {
 
   .main-nav.open {
     display: flex;
-  }
-
-  .action-buttons-wrapper {
-    flex-direction: column;
   }
 }
