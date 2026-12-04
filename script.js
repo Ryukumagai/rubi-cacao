@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btnEntrarIntro.addEventListener("click", ocultarIntro);
   }
 
-  // Cierre automático opcional tras 4.5 segundos si el usuario no interactúa
   setTimeout(ocultarIntro, 4500);
 
   /* ==========================================
@@ -43,13 +42,14 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================
      3. CATÁLOGO DE LÍNEAS (FRAMORE, DORÉVA, BERREL)
      ========================================== */
-  const WHATSAPP_NUMERO = "573000000000"; // Reemplaza con tu número real (código de país + número)
+  const WHATSAPP_NUMERO = "573000000000";
 
   const lineasProducto = [
     {
       id: "framore",
       nombre: "Framore",
       etiqueta: "Línea Framore",
+      imagen: "framore1.jpg",
       descripcion: "Frutos rojos seleccionados con cobertura artesanal en chocolate blanco y oscuro.",
       precios: {
         5: 38000,
@@ -61,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "doreva",
       nombre: "Doréva",
       etiqueta: "Línea Doréva",
+      imagen: "doreva-1.jpg",
       descripcion: "Combinación de fresas y frambuesas cubiertas en chocolate con detalles dorados y perlados.",
       precios: {
         5: 40000,
@@ -72,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "berrel",
       nombre: "Berrel",
       etiqueta: "Línea Berrel",
+      imagen: "berrel-1.jpg",
       descripcion: "Zarzamoras y frambuesas en chocolate blanco y oscuro con maní, perlas y polvos plateado y morado.",
       precios: {
         5: 42000,
@@ -111,6 +113,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       card.innerHTML = `
         <div>
+          <div class="empaque-img-wrap" style="border-radius: 12px; margin-bottom: 14px;">
+            <img src="${producto.imagen}" alt="${producto.nombre} Rubí Cacao" />
+          </div>
           <div class="producto-top">
             <span class="producto-linea">${producto.etiqueta}</span>
             <span class="producto-precio">${formatoCOP(precioInicial)} COP</span>
@@ -148,7 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
-      // Cambio de presentación (5, 8 o 10 unidades)
       card.querySelectorAll(".unit-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           card.querySelectorAll(".unit-btn").forEach((b) => b.classList.remove("is-selected"));
@@ -166,7 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       });
 
-      // Enviar selección al formulario de WhatsApp
       const pedirBtn = card.querySelector(".pedir-linea-btn");
       if (pedirBtn && productoSelect) {
         pedirBtn.addEventListener("click", () => {
@@ -174,7 +177,16 @@ document.addEventListener("DOMContentLoaded", () => {
           const precio = producto.precios[unidades];
           const opcionTexto = `${producto.nombre} (${unidades} unidades) — ${formatoCOP(precio)} COP`;
 
-          productoSelect.value = opcionTexto;
+          const coincide = Array.from(productoSelect.options).find(
+            (opt) => opt.value.toLowerCase() === opcionTexto.toLowerCase()
+          );
+
+          if (coincide) {
+            productoSelect.value = coincide.value;
+          } else {
+            productoSelect.add(new Option(opcionTexto, opcionTexto, true, true));
+          }
+
           document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
         });
       }
@@ -211,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Hola *Rubí Cacao*, quiero hacer un pedido:",
         `• *Nombre:* ${nombre}`,
         `• *Selección:* ${producto}`,
-        `• *Empaque:* ${empaque}`,
+        `• *Presentación:* ${empaque}`,
         `• *Notas:* ${notas}`
       ].join("\n");
 
