@@ -25,7 +25,7 @@
   <!-- Navegación superior -->
   <header class="topbar">
     <a class="brand-badge" href="#inicio">
-      <img src="logo-rubi-cacao.jpg" alt="Rubí Cacao">
+      <img src="logo-rubi-cacao.png" alt="Rubí Cacao">
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
@@ -40,37 +40,27 @@
   </header>
 
   <main id="inicio">
-    <!-- Hero -->
+    <!-- Hero sin botones de acción -->
     <section class="hero">
       <span class="eyebrow">Alta Chocolatería · Bogotá</span>
       <h1>El arte del cacao en cada detalle</h1>
       <p class="hero-lead">
-        Fresas, frambuesas y moras bañadas a mano en chocolate oscuro y blanco con acabados dorados, pensadas para regalar y celebrar.
+        Fresas, frambuesas y zarzamoras bañadas a mano en chocolate oscuro y blanco con acabados dorados, pensadas para regalar y celebrar.
       </p>
-      <div class="hero-cta">
-        <a href="#colecciones" class="btn-gold">Explorar líneas</a>
-        <a href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quisiera%20cotizar%20un%20pedido." target="_blank" rel="noopener" class="btn-outline">Cotizar por WhatsApp</a>
-      </div>
     </section>
 
-    <!-- Catálogo -->
+    <!-- Catálogo sin barra de filtros -->
     <section id="colecciones" class="catalog-section">
       <div class="section-header">
         <span class="eyebrow">Nuestras Líneas</span>
         <h2>Colecciones Rubí Cacao</h2>
-        <div class="filters" role="group" aria-label="Filtrar colecciones">
-          <button type="button" class="filter active" data-filter="all">Todas</button>
-          <button type="button" class="filter" data-filter="framore">Framore</button>
-          <button type="button" class="filter" data-filter="doreva">Doreva</button>
-          <button type="button" class="filter" data-filter="berrel">Berrel</button>
-        </div>
       </div>
 
       <div class="product-grid">
         <!-- Framore -->
         <article class="product-card" data-line="framore">
           <div class="carousel" data-carousel="framore">
-            <img src="1000175602.jpg" alt="Colección Framore Rubí Cacao" class="carousel-img">
+            <img src="framore-1.jpg" alt="Colección Framore Rubí Cacao" class="carousel-img">
             <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
             <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
             <span class="carousel-counter">1 / 4</span>
@@ -83,18 +73,16 @@
               <span class="price" data-price="framore">$ 23.000</span>
             </div>
             <p class="card-desc">
-              Fresas, frambuesas y moras bañadas en chocolate oscuro y blanco con copos dorados comestibles.
+              Fresas, frambuesas y zarzamoras bañadas en chocolate oscuro y blanco con copos dorados comestibles.
             </p>
             <div class="card-controls">
-              <label>
-                <span>Presentación</span>
-                <select data-line-select="framore">
-                  <option value="5">Caja x 5 unidades</option>
-                  <option value="8">Caja x 8 unidades</option>
-                  <option value="10">Caja x 10 unidades</option>
-                </select>
-              </label>
-              <button type="button" class="btn-wine" data-order="framore">Cotizar Framore</button>
+              <span class="control-label">Presentación</span>
+              <div class="qty-btn-group" data-line-qty="framore">
+                <button type="button" class="qty-btn active" data-qty="5">5 Unidades</button>
+                <button type="button" class="qty-btn" data-qty="8">8 Unidades</button>
+                <button type="button" class="qty-btn" data-qty="12">12 Unidades</button>
+              </div>
+              <button type="button" class="btn-quote" data-order="framore">Cotizar esta línea</button>
             </div>
           </div>
         </article>
@@ -103,10 +91,10 @@
         <article class="product-card" data-line="doreva">
           <div class="carousel" data-carousel="doreva">
             <img src="doreva-1.jpg" alt="Colección Doreva Rubí Cacao" class="carousel-img">
-            <button type="button" class="carousel-btn prev" aria-label="Anterior" hidden>&#10094;</button>
-            <button type="button" class="carousel-btn next" aria-label="Siguiente" hidden>&#10095;</button>
-            <span class="carousel-counter" hidden>1 / 1</span>
-            <div class="carousel-dots" hidden></div>
+            <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+            <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+            <span class="carousel-counter">1 / 4</span>
+            <div class="carousel-dots"></div>
           </div>
 
           <div class="card-body">
@@ -118,15 +106,13 @@
               Selección reserva con baño intenso de cacao al 70%, destellos de oro y presentación de gala.
             </p>
             <div class="card-controls">
-              <label>
-                <span>Presentación</span>
-                <select data-line-select="doreva">
-                  <option value="5">Caja x 5 unidades</option>
-                  <option value="8">Caja x 8 unidades</option>
-                  <option value="10">Caja x 10 unidades</option>
-                </select>
-              </label>
-              <button type="button" class="btn-wine" data-order="doreva">Cotizar Doreva</button>
+              <span class="control-label">Presentación</span>
+              <div class="qty-btn-group" data-line-qty="doreva">
+                <button type="button" class="qty-btn active" data-qty="5">5 Unidades</button>
+                <button type="button" class="qty-btn" data-qty="8">8 Unidades</button>
+                <button type="button" class="qty-btn" data-qty="12">12 Unidades</button>
+              </div>
+              <button type="button" class="btn-quote" data-order="doreva">Cotizar esta línea</button>
             </div>
           </div>
         </article>
@@ -135,10 +121,10 @@
         <article class="product-card" data-line="berrel">
           <div class="carousel" data-carousel="berrel">
             <img src="berrel-1.jpg" alt="Colección Berrel Rubí Cacao" class="carousel-img">
-            <button type="button" class="carousel-btn prev" aria-label="Anterior" hidden>&#10094;</button>
-            <button type="button" class="carousel-btn next" aria-label="Siguiente" hidden>&#10095;</button>
-            <span class="carousel-counter" hidden>1 / 1</span>
-            <div class="carousel-dots" hidden></div>
+            <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+            <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+            <span class="carousel-counter">1 / 4</span>
+            <div class="carousel-dots"></div>
           </div>
 
           <div class="card-body">
@@ -147,18 +133,16 @@
               <span class="price" data-price="berrel">$ 25.000</span>
             </div>
             <p class="card-desc">
-              Frambuesas y moras en chocolate blanco y oscuro con maní triturado, perlas de color y lustre púrpura y plata.
+              Frutos seleccionados en chocolate blanco y oscuro con decoraciones de autor y lustre metálico.
             </p>
             <div class="card-controls">
-              <label>
-                <span>Presentación</span>
-                <select data-line-select="berrel">
-                  <option value="5">Caja x 5 unidades</option>
-                  <option value="8">Caja x 8 unidades</option>
-                  <option value="10">Caja x 10 unidades</option>
-                </select>
-              </label>
-              <button type="button" class="btn-wine" data-order="berrel">Cotizar Berrel</button>
+              <span class="control-label">Presentación</span>
+              <div class="qty-btn-group" data-line-qty="berrel">
+                <button type="button" class="qty-btn active" data-qty="5">5 Unidades</button>
+                <button type="button" class="qty-btn" data-qty="8">8 Unidades</button>
+                <button type="button" class="qty-btn" data-qty="12">12 Unidades</button>
+              </div>
+              <button type="button" class="btn-quote" data-order="berrel">Cotizar esta línea</button>
             </div>
           </div>
         </article>
@@ -190,7 +174,7 @@
         <p class="lightbox-caption"></p>
         <div class="lightbox-meta">
           <span class="lightbox-counter"></span>
-          <button type="button" class="btn-gold lightbox-quote">Cotizar esta línea</button>
+          <button type="button" class="btn-quote lightbox-quote">Cotizar esta línea</button>
         </div>
       </div>
     </div>
