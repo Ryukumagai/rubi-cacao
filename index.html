@@ -31,6 +31,7 @@
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#catalogo">Catálogo</a>
+      <a href="#presentaciones">Empaques</a>
       <a href="#corporativo">Corporativo</a>
     </nav>
 
@@ -159,6 +160,54 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- Bloque visual intermedio + galería de empaques y acompañamientos -->
+    <section id="presentaciones" class="showcase-section">
+      <div class="banner-feature" style="background-image: url('fondo-bajo-rubi-cacao.png');">
+        <div class="banner-feature-overlay">
+          <span class="eyebrow">Experiencia de regalo</span>
+          <h2>Detalles que transforman cada entrega</h2>
+          <p>
+            Combinamos el sabor del cacao artesanal con empaques pensados para sorprender desde el primer instante.
+          </p>
+        </div>
+      </div>
+
+      <div class="packaging-showcase">
+        <div class="section-header">
+          <span class="eyebrow">Empaques y acompañamientos</span>
+          <h2>Estilos de presentación</h2>
+          <p class="section-subcopy">
+            Explora opciones de empaque como vaso domo, caja tipo maleta y acompañamientos especiales como rosas.
+          </p>
+        </div>
+
+        <div class="packaging-layout">
+          <div class="carousel packaging-carousel">
+            <img id="packaging-img" class="carousel-img" src="presentacion-rubi-cacao.png" alt="Presentación Rubí Cacao — Empaques y acompañamientos" />
+            <button id="packaging-prev" class="carousel-btn prev" type="button" aria-label="Estilo anterior">&#8249;</button>
+            <button id="packaging-next" class="carousel-btn next" type="button" aria-label="Estilo siguiente">&#8250;</button>
+            <span id="packaging-counter" class="carousel-counter">1 / 3</span>
+          </div>
+
+          <div class="packaging-info">
+            <span class="eyebrow">Estilo seleccionado</span>
+            <h3 id="packaging-title">Presentación Rubí Cacao</h3>
+            <p id="packaging-desc" class="card-desc">
+              Vista general de nuestras opciones de presentación, empaques especiales y acompañamientos pensados para obsequiar.
+            </p>
+            <div id="packaging-tags" class="packaging-tags">
+              <button type="button" class="qty-btn active" data-pack-index="0">General</button>
+              <button type="button" class="qty-btn" data-pack-index="1">Caja maleta y rosas</button>
+              <button type="button" class="qty-btn" data-pack-index="2">Vaso domo</button>
+            </div>
+            <a id="packaging-wa" href="#" target="_blank" rel="noopener" class="btn-quote">
+              Consultar presentación por WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
