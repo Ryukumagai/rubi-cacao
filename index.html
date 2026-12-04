@@ -14,6 +14,7 @@
   <!-- PANTALLA DE BIENVENIDA -->
   <div id="intro-screen" class="intro-screen" aria-hidden="false">
     <div class="intro-box">
+      <img src="logo-rubi-cacao.jpg" alt="Logo Rubí Cacao" style="width: 84px; height: 84px; object-fit: cover; border-radius: 50%; margin: 0 auto 14px; border: 2px solid #f2c879;" />
       <span class="intro-tag">Chocolatería Artesanal</span>
       <h1>Rubí Cacao</h1>
       <p>Frutos rojos bañados en chocolate blanco y oscuro con detalles de alta repostería.</p>
@@ -61,7 +62,7 @@
 
         <div class="hero-visual">
           <div class="hero-frame">
-            <img src="img/presentaciones-rubi-cacao.jpg" alt="Presentaciones artesanales de Rubí Cacao" />
+            <img src="rubi-cacao-horizontal.jpg" alt="Creaciones artesanales de Rubí Cacao" />
           </div>
         </div>
       </div>
@@ -90,8 +91,8 @@
     <!-- SECCIÓN PEDIDOS ESPECIALES CON FONDO INTERCAMBIABLE -->
     <section id="pedidos-especiales" class="pedidos-especiales">
       <div class="bg-slideshow" aria-hidden="true">
-        <div class="bg-slide active" style="background-image: url('img/fondo-pedidos-especiales.jpg');"></div>
-        <div class="bg-slide" style="background-image: url('img/fondo-pedidos-especiales2.jpg');"></div>
+        <div class="bg-slide active" style="background-image: url('bienvenida-rubi-cacao.jpg');"></div>
+        <div class="bg-slide" style="background-image: url('bienvenida-rubi-cacao01.png');"></div>
       </div>
 
       <div class="pedidos-overlay"></div>
@@ -101,8 +102,7 @@
         <h2>Pedidos Especiales</h2>
         <p>
           Diseñamos arreglos y cajas personalizadas con frutos rojos seleccionados, chocolates artesanales,
-          rosas y acabados a medida. Alternamos nuestros escenarios de inspiración para mostrarte el estilo
-          de cada ocasión.
+          rosas y acabados a medida.
         </p>
         <div class="pedidos-actions">
           <button type="button" id="btn-cambiar-fondo" class="btn-secundario-light">Cambiar fondo ahora</button>
@@ -117,47 +117,47 @@
         <div class="section-header">
           <span class="section-kicker">Detalles de Presentación</span>
           <h2>Empaques y Acompañamientos</h2>
-          <p>Conoce las opciones de empaque disponibles para acompañar o presentar tus productos Rubí Cacao.</p>
+          <p>Conoce las opciones y presentaciones disponibles para tus creaciones Rubí Cacao.</p>
         </div>
 
         <div class="empaques-grid">
           <article class="empaque-card">
             <div class="empaque-img-wrap">
-              <img src="img/presentaciones-rubi-cacao.jpg" alt="Presentaciones Rubí Cacao" />
+              <img src="presentacion-rubi-cacao.png" alt="Presentación Rubí Cacao" />
             </div>
             <div class="empaque-info">
-              <h3>Presentaciones Rubí Cacao</h3>
-              <p>Surtimiento especial de la casa con estética de regalo y acabados artesanales.</p>
+              <h3>Presentación Rubí Cacao</h3>
+              <p>Presentación principal de la marca con acabados de regalo y detalle artesanal.</p>
             </div>
           </article>
 
           <article class="empaque-card">
             <div class="empaque-img-wrap">
-              <img src="img/vaso-pequeno.jpg" alt="Vaso pequeño tipo domo Rubí Cacao" />
+              <img src="productos-rubi-cacao.jpg" alt="Productos Rubí Cacao" />
             </div>
             <div class="empaque-info">
-              <h3>Vaso Pequeño</h3>
-              <p>Vaso tipo domo compacto y práctico, ideal para un detalle dulce en cualquier momento.</p>
+              <h3>Selección de Productos</h3>
+              <p>Variedad de frutos rojos cubiertos en chocolate para compartir o regalar.</p>
             </div>
           </article>
 
           <article class="empaque-card">
             <div class="empaque-img-wrap">
-              <img src="img/caja-grande.jpg" alt="Caja grande Rubí Cacao" />
+              <img src="fondo-bajo-rubi-cacao.png" alt="Composición de frutos rojos Rubí Cacao" />
             </div>
             <div class="empaque-info">
-              <h3>Caja Grande</h3>
-              <p>Caja amplia pensada para celebraciones, compartir o integrar flores y detalles especiales.</p>
+              <h3>Acompañamiento de Frutos Rojos</h3>
+              <p>Decoración y composición con frutos rojos frescos para eventos y detalles especiales.</p>
             </div>
           </article>
 
           <article class="empaque-card">
             <div class="empaque-img-wrap">
-              <img src="img/vaso-grande.jpg" alt="Vaso grande tipo domo Rubí Cacao" />
+              <img src="rubi-cacao-horizontal.jpg" alt="Edición especial Rubí Cacao" />
             </div>
             <div class="empaque-info">
-              <h3>Vaso Grande</h3>
-              <p>Presentación generosa en vaso tipo domo con gran impacto visual.</p>
+              <h3>Edición Especial</h3>
+              <p>Presentaciones listas para sorprender en cumpleaños, aniversarios y fechas especiales.</p>
             </div>
           </article>
         </div>
@@ -204,14 +204,36 @@
           </div>
 
           <div class="form-group">
-            <label for="empaque-select">Empaque / Acompañamiento preferido</label>
+            <label for="empaque-select">Presentación / Acompañamiento preferido</label>
             <select id="empaque-select" name="empaque">
-              <option value="Presentaciones Rubí Cacao">Presentaciones Rubí Cacao</option>
-              <option value="Vaso Pequeño">Vaso Pequeño</option>
-              <option value="Caja Grande">Caja Grande</option>
-              <option value="Vaso Grande">Vaso Grande</option>
+              <option value="Presentación Rubí Cacao">Presentación Rubí Cacao</option>
+              <option value="Selección de Productos">Selección de Productos</option>
+              <option value="Acompañamiento de Frutos Rojos">Acompañamiento de Frutos Rojos</option>
+              <option value="Edición Especial">Edición Especial</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="notas-pedido">Notas
+            <label for="notas-pedido">Notas o dedicatoria (opcional)</label>
+            <textarea id="notas-pedido" name="notas" rows="3" placeholder="Ej. Incluir mensaje de cumpleaños, preferencia de chocolate..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primario btn-full">Enviar pedido por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Rubí Cacao</strong>
+        <p>Chocolatería artesanal con frutos rojos · Precios expresados en COP.</p>
+      </div>
+      <a href="#inicio" class="back-to-top">Volver arriba</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
