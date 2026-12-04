@@ -43,32 +43,21 @@ function buildWhatsAppURL(line, qty, price) {
   return WHATSAPP + "?text=" + encodeURIComponent(text);
 }
 
-/* Pantalla de bienvenida */
+/* Pantalla de bienvenida automática (sin botones) */
 function initIntroScreen() {
   const screen = document.getElementById("intro-screen");
   if (!screen) return;
 
-  const enterBtn = document.getElementById("intro-enter");
-  const skipBtn = document.getElementById("intro-skip");
-
-  let autoTimer = null;
-  let hideTimer = null;
-
   const dismiss = () => {
     if (screen.classList.contains("is-leaving")) return;
-    clearTimeout(autoTimer);
-    clearTimeout(hideTimer);
     screen.classList.add("is-leaving");
     screen.setAttribute("aria-hidden", "true");
-    hideTimer = setTimeout(() => {
+    setTimeout(() => {
       screen.style.display = "none";
-    }, 1050);
+    }, 900);
   };
 
-  if (enterBtn) enterBtn.addEventListener("click", dismiss);
-  if (skipBtn) skipBtn.addEventListener("click", dismiss);
-
-  autoTimer = setTimeout(dismiss, 4500);
+  setTimeout(dismiss, 2400);
 }
 
 /* Menú móvil */
@@ -199,4 +188,123 @@ function initCarouselsAndPricing() {
     }
 
     if (nextBtn) {
-      nextBtn
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSlide(carouselStates[line].index + 1);
+      });
+    }
+
+    if (img) {
+      img.addEventListener("click", () => {
+        openLightbox(line, carouselStates[line].index);
+      });
+    }
+  });
+}
+
+/* Lightbox */
+let lightboxLine = null;
+let lightboxIndex = 0;
+
+function initLightbox() {
+  const modal = document.getElementById("photo-lightbox");
+  if (!modal) return;
+
+  const img = modal.querySelector(".lightbox-img");
+  const caption = modal.querySelector(".lightbox-caption");
+  const counter = modal.querySelector(".lightbox-counter");
+  const prevBtn = modal.querySelector(".lightbox-prev");
+  const nextBtn = modal.querySelector(".lightbox-next");
+  const quoteBtn = modal.querySelector(".lightbox-quote");
+
+  function render() {
+    const photos = galleries[lightboxLine] || [];
+    if (!photos.length) return;
+    lightboxIndex = ((lightboxIndex % photos.length) + photos.length) % photos.length;
+    const item = photos[lightboxIndex];
+
+    if (img) {
+      img.src = item.src;
+      img.alt = item.caption;
+    }
+    if (caption) caption.textContent = item.caption;
+    if (counter) counter.textContent = (lightboxIndex + 1) + " / " + photos.length;
+  }
+
+  window.openLightbox = function (line, index) {
+    lightboxLine = line;
+    lightboxIndex = index || 0;
+    render();
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  modal.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+    el.addEventListener("click", close);
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      lightboxIndex -= 1;
+      render();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      lightboxIndex += 1;
+      render();
+    });
+  }
+
+  if (quoteBtn) {
+    quoteBtn.addEventListener("click", () => {
+      const select = document.querySelector('[data-line-select="' + lightboxLine + '"]');
+      const qty = select ? Number(select.value) || 5 : 5;
+      const amount = (prices[lightboxLine] && prices[lightboxLine][qty]) || 0;
+      const url = buildWhatsAppURL(lightboxLine, qty, amount);
+      window.open(url, "_blank", "noopener");
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") {
+      lightboxIndex -= 1;
+      render();
+    }
+    if (e.key === "ArrowRight") {
+      lightboxIndex += 1;
+      render();
+    }
+  });
+}
+
+/* Pulso del botón flotante de WhatsApp */
+function initWhatsAppPulse() {
+  const fab = document.querySelector(".whatsapp-float");
+  if (!fab) return;
+  fab.classList.add("is-pulsing");
+}
+
+/* Año en footer */
+function initYear() {
+  const el = document.getElementById("year");
+  if (el) el.textContent = String(new Date().getFullYear());
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initIntroScreen();
+  initMobileNav();
+  initFilters();
+  initCarouselsAndPricing();
+  initLightbox();
+  initWhatsAppPulse();
+  initYear();
+});
