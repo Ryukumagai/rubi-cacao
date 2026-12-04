@@ -1,195 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rubí Cacao — Alta Chocolatería Artesanal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubí Cacao — Alta Chocolatería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Pantalla de bienvenida automática en dos tiempos -->
+  <!-- Pantalla de bienvenida automática -->
   <div id="intro-screen" class="intro-screen" aria-hidden="false">
     <div class="intro-content">
       <div class="intro-stage">
-        <img src="bienvenida-rubi-cacao01.png" alt="Bienvenida Rubí Cacao" class="intro-slide is-active" id="intro-slide-1">
-        <img src="bienvenida-rubi-cacao.jpg" alt="Rubí Cacao Alta Chocolatería" class="intro-slide" id="intro-slide-2">
+        <img id="intro-slide-1" class="intro-slide is-active" src="intro-1.jpg" alt="Rubí Cacao bienvenida" />
+        <img id="intro-slide-2" class="intro-slide" src="intro-2.jpg" alt="Rubí Cacao alta chocolatería" />
       </div>
-      <p class="intro-tagline">Frutos seleccionados bañados en cacao de origen</p>
+      <p class="intro-tagline">Alta chocolatería artesanal</p>
     </div>
   </div>
 
-  <!-- Navegación superior -->
+  <!-- Barra de navegación superior -->
   <header class="topbar">
-    <a class="brand-badge" href="#inicio">
-      <img src="logo-rubi-cacao.png" alt="Rubí Cacao">
+    <a href="#inicio" class="brand-badge" aria-label="Rubí Cacao Inicio">
+      <img src="Rubi-cacao-horizontal.jpg" alt="Rubí Cacao" />
     </a>
 
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="main-nav">
-      <a href="#colecciones">Colecciones</a>
-      <a href="#corporativo">Regalos Corporativos</a>
-      <a href="#contacto">Contacto</a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#corporativo">Corporativo</a>
     </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
-  <main id="inicio">
-    <!-- Hero sin botones de acción -->
-    <section class="hero">
-      <span class="eyebrow">Alta Chocolatería · Bogotá</span>
-      <h1>El arte del cacao en cada detalle</h1>
-      <p class="hero-lead">
-        Fresas, frambuesas y zarzamoras bañadas a mano en chocolate oscuro y blanco con acabados dorados, pensadas para regalar y celebrar.
-      </p>
+  <main>
+    <!-- Sección principal asimétrica: imagen a la izquierda, texto a la derecha -->
+    <section id="inicio" class="hero">
+      <div class="hero-grid">
+        <div class="hero-media">
+          <img src="productos-rubi-cacao.jpg" alt="Selección de chocolates artesanales Rubí Cacao" />
+        </div>
+
+        <div class="hero-copy">
+          <span class="eyebrow">Alta Chocolatería</span>
+          <h1>Cacao de origen, detalle que perdura</h1>
+          <p class="hero-lead">
+            Creaciones artesanales elaboradas con chocolate selecto y frutos cuidadosamente elegidos para regalar o celebrar momentos especiales.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- Catálogo sin barra de filtros -->
-    <section id="colecciones" class="catalog-section">
+    <!-- Catálogo de productos -->
+    <section id="catalogo" class="catalog-section">
       <div class="section-header">
-        <span class="eyebrow">Nuestras Líneas</span>
-        <h2>Colecciones Rubí Cacao</h2>
+        <span class="eyebrow">Colección</span>
+        <h2>Nuestras líneas</h2>
       </div>
 
       <div class="product-grid">
-        <!-- Framore -->
+        <!-- Línea Framore -->
         <article class="product-card" data-line="framore">
-          <div class="carousel" data-carousel="framore">
-            <img src="framore-1.jpg" alt="Colección Framore Rubí Cacao" class="carousel-img">
-            <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
-            <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+          <div class="carousel">
+            <img class="carousel-img" src="framore1.jpg" alt="Framore — Presentación 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#8249;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#8250;</button>
             <span class="carousel-counter">1 / 4</span>
-            <div class="carousel-dots"></div>
+            <div class="carousel-dots" aria-hidden="true"></div>
           </div>
 
           <div class="card-body">
             <div class="card-head">
               <h3>Framore</h3>
-              <span class="price" data-price="framore">$ 23.000</span>
+              <span class="price" data-price>$ 23.000</span>
             </div>
             <p class="card-desc">
-              Fresas, frambuesas y zarzamoras bañadas en chocolate oscuro y blanco con copos dorados comestibles.
+              Frutos frescos y zarzamoras seleccionadas bañadas en chocolate de alta calidad con acabados artesanales.
             </p>
+
             <div class="card-controls">
               <span class="control-label">Presentación</span>
               <div class="qty-btn-group" data-line-qty="framore">
-                <button type="button" class="qty-btn active" data-qty="5">5 Unidades</button>
-                <button type="button" class="qty-btn" data-qty="8">8 Unidades</button>
-                <button type="button" class="qty-btn" data-qty="12">12 Unidades</button>
+                <button type="button" class="qty-btn active" data-qty="5">5 und</button>
+                <button type="button" class="qty-btn" data-qty="8">8 und</button>
+                <button type="button" class="qty-btn" data-qty="12">12 und</button>
               </div>
-              <button type="button" class="btn-quote" data-order="framore">Cotizar esta línea</button>
+              <button type="button" class="btn-quote" data-order>Cotizar por WhatsApp</button>
             </div>
           </div>
         </article>
 
-        <!-- Doreva -->
+        <!-- Línea Doreva -->
         <article class="product-card" data-line="doreva">
-          <div class="carousel" data-carousel="doreva">
-            <img src="doreva-1.jpg" alt="Colección Doreva Rubí Cacao" class="carousel-img">
-            <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
-            <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+          <div class="carousel">
+            <img class="carousel-img" src="doreva-1.jpg" alt="Doreva — Presentación 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#8249;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#8250;</button>
             <span class="carousel-counter">1 / 4</span>
-            <div class="carousel-dots"></div>
+            <div class="carousel-dots" aria-hidden="true"></div>
           </div>
 
           <div class="card-body">
             <div class="card-head">
               <h3>Doreva</h3>
-              <span class="price" data-price="doreva">$ 27.000</span>
+              <span class="price" data-price>$ 27.000</span>
             </div>
             <p class="card-desc">
-              Selección reserva con baño intenso de cacao al 70%, destellos de oro y presentación de gala.
+              Elegancia en cada bocado con notas intensas de cacao y delicados toques dorados pensados para ocasiones memorables.
             </p>
+
             <div class="card-controls">
               <span class="control-label">Presentación</span>
               <div class="qty-btn-group" data-line-qty="doreva">
-                <button type="button" class="qty-btn active" data-qty="5">5 Unidades</button>
-                <button type="button" class="qty-btn" data-qty="8">8 Unidades</button>
-                <button type="button" class="qty-btn" data-qty="12">12 Unidades</button>
+                <button type="button" class="qty-btn active" data-qty="5">5 und</button>
+                <button type="button" class="qty-btn" data-qty="8">8 und</button>
+                <button type="button" class="qty-btn" data-qty="12">12 und</button>
               </div>
-              <button type="button" class="btn-quote" data-order="doreva">Cotizar esta línea</button>
+              <button type="button" class="btn-quote" data-order>Cotizar por WhatsApp</button>
             </div>
           </div>
         </article>
 
-        <!-- Berrel -->
+        <!-- Línea Berrel -->
         <article class="product-card" data-line="berrel">
-          <div class="carousel" data-carousel="berrel">
-            <img src="berrel-1.jpg" alt="Colección Berrel Rubí Cacao" class="carousel-img">
-            <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
-            <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+          <div class="carousel">
+            <img class="carousel-img" src="berrel-1.jpg" alt="Berrel — Presentación 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#8249;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#8250;</button>
             <span class="carousel-counter">1 / 4</span>
-            <div class="carousel-dots"></div>
+            <div class="carousel-dots" aria-hidden="true"></div>
           </div>
 
           <div class="card-body">
             <div class="card-head">
               <h3>Berrel</h3>
-              <span class="price" data-price="berrel">$ 25.000</span>
+              <span class="price" data-price>$ 25.000</span>
             </div>
             <p class="card-desc">
-              Frutos seleccionados en chocolate blanco y oscuro con decoraciones de autor y lustre metálico.
+              Combinación vibrante de frutos y chocolates con texturas contrastantes y decoraciones de autor.
             </p>
+
             <div class="card-controls">
               <span class="control-label">Presentación</span>
               <div class="qty-btn-group" data-line-qty="berrel">
-                <button type="button" class="qty-btn active" data-qty="5">5 Unidades</button>
-                <button type="button" class="qty-btn" data-qty="8">8 Unidades</button>
-                <button type="button" class="qty-btn" data-qty="12">12 Unidades</button>
+                <button type="button" class="qty-btn active" data-qty="5">5 und</button>
+                <button type="button" class="qty-btn" data-qty="8">8 und</button>
+                <button type="button" class="qty-btn" data-qty="12">12 und</button>
               </div>
-              <button type="button" class="btn-quote" data-order="berrel">Cotizar esta línea</button>
+              <button type="button" class="btn-quote" data-order>Cotizar por WhatsApp</button>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Sección Corporativa -->
+    <!-- Sección corporativa -->
     <section id="corporativo" class="corporate-section">
       <div class="corporate-box">
-        <span class="eyebrow">Pedidos Especiales</span>
-        <h2>Obsequios corporativos y eventos</h2>
+        <span class="eyebrow">Pedidos especiales</span>
+        <h2>Detalles corporativos y eventos</h2>
         <p>
-          Personalizamos tarjetas, cintas y empaques para fechas especiales, lanzamientos de marca y atención a clientes VIP.
+          Preparamos entregas personalizadas para empresas, celebraciones y fechas especiales con atención directa por WhatsApp.
         </p>
-        <a href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20me%20interesa%20una%20cotizaci%C3%B3n%20corporativa." target="_blank" rel="noopener" class="btn-gold">Solicitar propuesta</a>
+        <a href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quisiera%20informaci%C3%B3n%20sobre%20pedidos%20corporativos." target="_blank" rel="noopener" class="btn-gold">
+          Solicitar propuesta
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox visor ampliado -->
+  <!-- Visor ampliado de imágenes -->
   <div id="photo-lightbox" class="lightbox" hidden>
     <div class="lightbox-backdrop" data-lightbox-close></div>
-    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Vista ampliada">
-      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar">&times;</button>
-      <button type="button" class="lightbox-prev" aria-label="Foto anterior">&#10094;</button>
-      <img src="" alt="" class="lightbox-img">
-      <button type="button" class="lightbox-next" aria-label="Foto siguiente">&#10095;</button>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar visor">&times;</button>
+      <button type="button" class="lightbox-prev" aria-label="Imagen anterior">&#8249;</button>
+      <button type="button" class="lightbox-next" aria-label="Imagen siguiente">&#8250;</button>
+      <img class="lightbox-img" src="" alt="" />
       <div class="lightbox-footer">
         <p class="lightbox-caption"></p>
         <div class="lightbox-meta">
-          <span class="lightbox-counter"></span>
-          <button type="button" class="btn-quote lightbox-quote">Cotizar esta línea</button>
+          <span class="lightbox-counter">1 / 4</span>
+          <button type="button" class="btn-gold lightbox-quote">Cotizar línea</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Botón flotante de WhatsApp -->
-  <a class="whatsapp-float" href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quiero%20hacer%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
-    <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
-      <path d="M16.04 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.74 12.74 0 0 0 6.27 1.64h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.71 12.71 0 0 0 16.04 3.2zm0 23.43h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.69 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
-    </svg>
-    <span>Cotizar</span>
+  <a href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chatear por WhatsApp">
+    WhatsApp
   </a>
 
-  <footer id="contacto" class="site-footer">
-    <p>&copy; <span id="year"></span> Rubí Cacao · Alta Chocolatería Artesanal</p>
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Rubí Cacao. Todos los derechos reservados.</p>
   </footer>
 
   <script src="script.js"></script>
