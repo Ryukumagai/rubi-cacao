@@ -116,7 +116,7 @@ a {
   color: var(--gold-bright);
 }
 
-/* Header y manejo de transparencia del logo */
+/* Header y logo horizontal */
 .topbar {
   position: sticky;
   top: 0;
@@ -124,7 +124,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem clamp(1.25rem, 5vw, 4rem);
+  gap: 1.5rem;
+  padding: 0.85rem clamp(1.25rem, 5vw, 4rem);
   background: rgba(16, 14, 12, 0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-gold);
@@ -133,22 +134,24 @@ a {
 .brand-badge {
   display: inline-flex;
   align-items: center;
-  background: transparent;
-  padding: 4px;
-  border-radius: 8px;
-  transition: background-color 0.3s ease;
+  background: var(--cream);
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-gold);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .brand-badge:hover {
-  background: rgba(215, 180, 106, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(215, 180, 106, 0.2);
 }
 
 .brand-badge img {
-  height: 54px;
+  height: 46px;
   width: auto;
+  max-width: 240px;
   object-fit: contain;
   display: block;
-  background: transparent;
 }
 
 .main-nav {
@@ -248,17 +251,47 @@ a {
   transform: translateY(0);
 }
 
-/* Hero preparado para imagen de fondo pendiente */
+/* Hero editorial asimétrico: imagen a la izquierda y texto a la derecha */
 .hero {
-  position: relative;
-  width: 100%;
-  padding: clamp(5rem, 11vw, 8rem) 1.5rem 5rem;
-  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 3.5rem;
 }
 
-.hero-inner {
-  max-width: 860px;
-  margin: 0 auto;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 1.05fr) minmax(300px, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(135deg, rgba(27, 23, 20, 0.95) 0%, rgba(38, 20, 25, 0.72) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+}
+
+.hero-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: var(--ink);
+  aspect-ratio: 4 / 3;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-media:hover img {
+  transform: scale(1.03);
+}
+
+.hero-copy {
+  text-align: left;
 }
 
 .eyebrow {
@@ -272,18 +305,17 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 6.5vw, 4.8rem);
-  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+  margin-bottom: 1.15rem;
 }
 
 .hero-lead {
-  max-width: 620px;
-  margin: 0 auto;
+  max-width: 540px;
   color: var(--cream-muted);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
-/* Catálogo sin filtros */
+/* Catálogo */
 .catalog-section {
   max-width: 1200px;
   margin: 0 auto;
@@ -682,7 +714,21 @@ a {
   font-size: 0.88rem;
 }
 
-/* Responsive móvil */
+/* Responsive móvil y tablet */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-lead {
+    margin: 0 auto;
+  }
+}
+
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -703,5 +749,9 @@ a {
 
   .main-nav.open {
     display: flex;
+  }
+
+  .brand-badge img {
+    height: 40px;
   }
 }
