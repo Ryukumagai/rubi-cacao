@@ -8,10 +8,10 @@ const prices = {
 
 const galleries = {
   framore: [
-    { src: "framore-1.jpg", caption: "Framore — Selección artesanal con baño dorado" },
-    { src: "framore-2.jpg", caption: "Framore — Frutos frescos y chocolate oscuro" },
-    { src: "framore-3.jpg", caption: "Framore — Presentación de lujo en caja" },
-    { src: "framore-4.jpg", caption: "Framore — Detalle de acabado en cacao" }
+    { src: "framore1.jpg", caption: "Framore — Presentación 1" },
+    { src: "framore2.jpg", caption: "Framore — Presentación 2" },
+    { src: "framore3.jpg", caption: "Framore — Presentación 3" },
+    { src: "framore4.jpg", caption: "Framore — Presentación 4" }
   ],
   doreva: [
     { src: "doreva-1.jpg", caption: "Doreva — Reserva de cacao y destellos dorados" },
@@ -202,7 +202,7 @@ function initCarouselsAndQuantityButtons() {
         openLightbox(line, carouselStates[line].index);
       });
     }
-    
+
     updatePrice();
   });
 }
