@@ -43,21 +43,31 @@ function buildWhatsAppURL(line, qty, price) {
   return WHATSAPP + "?text=" + encodeURIComponent(text);
 }
 
-/* Pantalla de bienvenida automática (sin botones) */
+/* Pantalla de bienvenida automática con transición entre las dos imágenes */
 function initIntroScreen() {
   const screen = document.getElementById("intro-screen");
   if (!screen) return;
 
+  const slide1 = document.getElementById("intro-slide-1");
+  const slide2 = document.getElementById("intro-slide-2");
+
+  // A los 1.6s hace el cruce suave con zoom de bienvenida-rubi-cacao01.png a bienvenida-rubi-cacao.jpg
+  setTimeout(() => {
+    if (slide1) slide1.classList.remove("is-active");
+    if (slide2) slide2.classList.add("is-active");
+  }, 1600);
+
+  // A los 3.8s cierra la bienvenida y entra al catálogo
   const dismiss = () => {
     if (screen.classList.contains("is-leaving")) return;
     screen.classList.add("is-leaving");
     screen.setAttribute("aria-hidden", "true");
     setTimeout(() => {
       screen.style.display = "none";
-    }, 900);
+    }, 950);
   };
 
-  setTimeout(dismiss, 2400);
+  setTimeout(dismiss, 3800);
 }
 
 /* Menú móvil */
