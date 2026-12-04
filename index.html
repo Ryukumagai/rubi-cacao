@@ -3,240 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100e0c">
-  <meta name="description" content="Rubí Cacao: detalles gourmet de frutas cubiertas de chocolate y regalos corporativos premium. Solicita una cotización.">
-  <title>Rubí Cacao | Regalos gourmet para empresas</title>
+  <title>Rubí Cacao — Alta Chocolatería Artesanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="intro-screen" id="intro-screen" aria-label="Bienvenido a Rubí Cacao">
-    <img class="intro-image" src="1000175573.png" alt="Cajas gourmet de frambuesas y zarzamoras cubiertas de chocolate oscuro y blanco">
-    <div class="intro-shade"></div>
-    <div class="intro-brand">
-      <img class="intro-logo" src="1000175554.png" alt="Logo Rubí Cacao — Regalos que dejan huella">
-      <span class="intro-kicker">FRUTA · CHOCOLATE · ARTE</span>
-      <p class="intro-sub">Excelencia gourmet para empresas</p>
-      <span class="intro-line"></span>
-      <button class="intro-enter" id="intro-enter" type="button">Entrar al sitio <span aria-hidden="true">↗</span></button>
+
+  <!-- Pantalla de bienvenida -->
+  <div id="intro-screen" class="intro-screen" aria-hidden="false">
+    <div class="intro-content">
+      <img src="logo-rubi-cacao.png" alt="Logo Rubí Cacao" class="intro-logo">
+      <p class="intro-tagline">Frutos seleccionados bañados en cacao de origen</p>
+      <div class="intro-actions">
+        <button id="intro-enter" type="button" class="btn-gold">Descubrir colección</button>
+        <button id="intro-skip" type="button" class="btn-ghost">Saltar</button>
+      </div>
     </div>
-    <button class="intro-skip" id="intro-skip" type="button">Omitir <span aria-hidden="true">↗</span></button>
-    <div class="intro-progress" aria-hidden="true"><span></span></div>
   </div>
 
-  <header class="topbar" id="inicio">
-    <a class="brand-badge" href="#inicio" aria-label="Rubí Cacao inicio">
-      <img src="1000175554.png" alt="Logo Rubí Cacao">
+  <!-- Navegación superior -->
+  <header class="topbar">
+    <a class="brand-badge" href="#inicio">
+      <img src="logo-rubi-cacao.png" alt="Rubí Cacao">
     </a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="#inicio">Inicio</a>
-      <a href="#productos">Productos</a>
-      <a href="#eventos">Eventos corporativos</a>
-      <a href="#personalizacion">Personalización</a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav">
+      <a href="#colecciones">Colecciones</a>
+      <a href="#corporativo">Regalos Corporativos</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="nav-cta" href="#contacto">Solicitar cotización</a>
   </header>
 
-  <main>
+  <main id="inicio">
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">FRUTA · CHOCOLATE · ARTE</p>
-        <h1>El arte del cacao<br><em>premium para su empresa.</em></h1>
-        <p>Regalos gourmet elaborados para agradecer a sus clientes, reconocer a sus equipos y hacer memorables sus eventos corporativos.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#productos">Explorar catálogo <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-outline" href="#contacto">Solicitar una cotización</a>
-        </div>
-        <div class="hero-note"><span class="tiny-star" aria-hidden="true">✦</span> Detalles que convierten un regalo en una experiencia.</div>
-      </div>
-      <div class="hero-photo" role="img" aria-label="Cajas de presentación gourmet con frambuesas y zarzamoras cubiertas de chocolate">
-        <div class="photo-caption">
-          <span>RUBÍ CACAO</span>
-          <small>Regalos que dejan huella</small>
-        </div>
+      <span class="eyebrow">Alta Chocolatería · Bogotá</span>
+      <h1>El arte del cacao en cada detalle</h1>
+      <p class="hero-lead">
+        Fresas, frambuesas y moras bañadas a mano en chocolate oscuro y blanco con acabados dorados, pensadas para regalar y celebrar.
+      </p>
+      <div class="hero-cta">
+        <a href="#colecciones" class="btn-gold">Explorar líneas</a>
+        <a href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quisiera%20cotizar%20un%20pedido." target="_blank" rel="noopener" class="btn-outline">Cotizar por WhatsApp</a>
       </div>
     </section>
 
-    <section class="benefits" id="eventos">
-      <h2>¿Por qué elegir Rubí Cacao para su evento?</h2>
-      <div class="benefit-grid">
-        <article>
-          <span class="benefit-icon" aria-hidden="true">✦</span>
-          <div>
-            <h3>Ingredientes seleccionados</h3>
-            <p>Frutas y chocolates elegidos para crear una combinación especial de sabor y presentación.</p>
-          </div>
-        </article>
-        <article id="personalizacion">
-          <span class="benefit-icon" aria-hidden="true">◈</span>
-          <div>
-            <h3>Personalización empresarial</h3>
-            <p>Explore opciones de tarjetas, cintas y empaques con identidad de su empresa, sujetas a cotización.</p>
-          </div>
-        </article>
-        <article>
-          <span class="benefit-icon" aria-hidden="true">◷</span>
-          <div>
-            <h3>Planeación de pedidos</h3>
-            <p>Coordinamos cantidades y fechas de entrega según disponibilidad y capacidad de producción.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="catalog" id="productos">
-      <div class="section-title">
-        <div>
-          <p class="eyebrow">NUESTRAS CREACIONES SIGNATURE</p>
-          <h2>Encuentre el detalle ideal</h2>
+    <!-- Catálogo -->
+    <section id="colecciones" class="catalog-section">
+      <div class="section-header">
+        <span class="eyebrow">Nuestras Líneas</span>
+        <h2>Colecciones Rubí Cacao</h2>
+        <div class="filters" role="group" aria-label="Filtrar colecciones">
+          <button type="button" class="filter active" data-filter="all">Todas</button>
+          <button type="button" class="filter" data-filter="framore">Framore</button>
+          <button type="button" class="filter" data-filter="doreva">Doreva</button>
+          <button type="button" class="filter" data-filter="berrel">Berrel</button>
         </div>
-        <p>Tres líneas, tres estilos y presentaciones pensadas para sorprender. Toca cualquier foto para ampliarla.</p>
-      </div>
-
-      <div class="filters" role="group" aria-label="Filtrar productos">
-        <button class="filter active" type="button" data-filter="all">Todas las líneas</button>
-        <button class="filter" type="button" data-filter="framore">Framore</button>
-        <button class="filter" type="button" data-filter="doreva">Doréva</button>
-        <button class="filter" type="button" data-filter="berrel">Berrel</button>
       </div>
 
       <div class="product-grid">
+        <!-- Framore -->
         <article class="product-card" data-line="framore">
-          <div class="product-photo photo-framore" data-carousel="framore">
-            <img class="carousel-img" src="1000175602.jpg" alt="Colección Framore Rubí Cacao: caja negra con fresas, frambuesas y moras bañadas en chocolate">
-            <span class="photo-tag">FRAMORE</span>
-            <span class="carousel-counter" aria-live="polite">1 / 4</span>
-            <button class="carousel-btn prev" type="button" aria-label="Foto anterior de Framore">‹</button>
-            <button class="carousel-btn next" type="button" aria-label="Siguiente foto de Framore">›</button>
-            <div class="carousel-dots" aria-label="Indicador de secuencia de fotos de Framore"></div>
+          <div class="carousel" data-carousel="framore">
+            <img src="1000175602.jpg" alt="Colección Framore Rubí Cacao" class="carousel-img">
+            <button type="button" class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+            <button type="button" class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+            <span class="carousel-counter">1 / 4</span>
+            <div class="carousel-dots"></div>
           </div>
-          <div class="product-details">
-            <p class="line-label">FRAMORE · LA ESENCIA DE LAS FRUTAS</p>
-            <h3>Frutos bañados en chocolate</h3>
-            <p>Una combinación clásica de frutas y chocolate blanco u oscuro con decoración artesanal.</p>
-            <label for="size-framore">Presentación</label>
-            <select id="size-framore" data-line-select="framore">
-              <option value="5">5 unidades</option>
-              <option value="8">8 unidades</option>
-              <option value="10">10 unidades</option>
-            </select>
-            <div class="price-row">
-              <span class="price" data-price="framore">$23.000</span>
-              <button class="small-cta" type="button" data-order="FRAMORE">Cotizar <span aria-hidden="true">↗</span></button>
+
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Framore</h3>
+              <span class="price" data-price="framore">$ 23.000</span>
+            </div>
+            <p class="card-desc">
+              Fresas, frambuesas y moras bañadas en chocolate oscuro y blanco con copos dorados comestibles.
+            </p>
+            <div class="card-controls">
+              <label>
+                <span>Presentación</span>
+                <select data-line-select="framore">
+                  <option value="5">Caja x 5 unidades</option>
+                  <option value="8">Caja x 8 unidades</option>
+                  <option value="10">Caja x 10 unidades</option>
+                </select>
+              </label>
+              <button type="button" class="btn-wine" data-order="framore">Cotizar Framore</button>
             </div>
           </div>
         </article>
 
+        <!-- Doreva -->
         <article class="product-card" data-line="doreva">
-          <div class="product-photo photo-doreva">
-            <span class="photo-tag">DORÉVA</span>
-            <span class="card-emblem">ACABADO DORADO</span>
+          <div class="carousel" data-carousel="doreva">
+            <img src="doreva-1.jpg" alt="Colección Doreva Rubí Cacao" class="carousel-img">
+            <button type="button" class="carousel-btn prev" aria-label="Anterior" hidden>&#10094;</button>
+            <button type="button" class="carousel-btn next" aria-label="Siguiente" hidden>&#10095;</button>
+            <span class="carousel-counter" hidden>1 / 1</span>
+            <div class="carousel-dots" hidden></div>
           </div>
-          <div class="product-details">
-            <p class="line-label">DORÉVA · EL LUJO EN CADA DETALLE</p>
-            <h3>Selección dorada</h3>
-            <p>Acabados dorados o plateados de uso alimentario para regalos y celebraciones especiales.</p>
-            <label for="size-doreva">Presentación</label>
-            <select id="size-doreva" data-line-select="doreva">
-              <option value="5">5 unidades</option>
-              <option value="8">8 unidades</option>
-              <option value="10">10 unidades</option>
-            </select>
-            <div class="price-row">
-              <span class="price" data-price="doreva">$27.000</span>
-              <button class="small-cta" type="button" data-order="DORÉVA">Cotizar <span aria-hidden="true">↗</span></button>
+
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Doreva</h3>
+              <span class="price" data-price="doreva">$ 27.000</span>
+            </div>
+            <p class="card-desc">
+              Selección reserva con baño intenso de cacao al 70%, destellos de oro y presentación de gala.
+            </p>
+            <div class="card-controls">
+              <label>
+                <span>Presentación</span>
+                <select data-line-select="doreva">
+                  <option value="5">Caja x 5 unidades</option>
+                  <option value="8">Caja x 8 unidades</option>
+                  <option value="10">Caja x 10 unidades</option>
+                </select>
+              </label>
+              <button type="button" class="btn-wine" data-order="doreva">Cotizar Doreva</button>
             </div>
           </div>
         </article>
 
+        <!-- Berrel -->
         <article class="product-card" data-line="berrel">
-          <div class="product-photo photo-berrel">
-            <span class="photo-tag">BERREL</span>
-            <span class="card-emblem">EDICIÓN DE AUTOR</span>
+          <div class="carousel" data-carousel="berrel">
+            <img src="berrel-1.jpg" alt="Colección Berrel Rubí Cacao" class="carousel-img">
+            <button type="button" class="carousel-btn prev" aria-label="Anterior" hidden>&#10094;</button>
+            <button type="button" class="carousel-btn next" aria-label="Siguiente" hidden>&#10095;</button>
+            <span class="carousel-counter" hidden>1 / 1</span>
+            <div class="carousel-dots" hidden></div>
           </div>
-          <div class="product-details">
-            <p class="line-label">BERREL · CREATIVIDAD QUE SORPRENDE</p>
-            <h3>Diseños de autor</h3>
-            <p>Contrastes de chocolate y decoraciones creativas para campañas y regalos diferentes.</p>
-            <label for="size-berrel">Presentación</label>
-            <select id="size-berrel" data-line-select="berrel">
-              <option value="5">5 unidades</option>
-              <option value="8">8 unidades</option>
-              <option value="10">10 unidades</option>
-            </select>
-            <div class="price-row">
-              <span class="price" data-price="berrel">$25.000</span>
-              <button class="small-cta" type="button" data-order="BERREL">Cotizar <span aria-hidden="true">↗</span></button>
+
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Berrel</h3>
+              <span class="price" data-price="berrel">$ 25.000</span>
+            </div>
+            <p class="card-desc">
+              Frambuesas y moras en chocolate blanco y oscuro con maní triturado, perlas de color y lustre púrpura y plata.
+            </p>
+            <div class="card-controls">
+              <label>
+                <span>Presentación</span>
+                <select data-line-select="berrel">
+                  <option value="5">Caja x 5 unidades</option>
+                  <option value="8">Caja x 8 unidades</option>
+                  <option value="10">Caja x 10 unidades</option>
+                </select>
+              </label>
+              <button type="button" class="btn-wine" data-order="berrel">Cotizar Berrel</button>
             </div>
           </div>
         </article>
       </div>
-
-      <p class="catalog-disclaimer">Precios de referencia sujetos a validación de costos, disponibilidad de ingredientes, decoración y empaque. Las fotografías son referencias visuales; la presentación final se confirmará al cotizar.</p>
     </section>
 
-    <section class="corporate-band">
-      <div>
-        <p class="eyebrow">SOLUCIONES PARA EMPRESAS</p>
-        <h2>Un detalle que habla bien de su marca.</h2>
-        <p>Para clientes, colaboradores, aliados comerciales, lanzamientos y celebraciones empresariales.</p>
-      </div>
-      <a class="btn btn-gold" href="#contacto">Planear un regalo corporativo <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="contact" id="contacto">
-      <div>
-        <p class="eyebrow">HABLEMOS DE SU PRÓXIMO REGALO</p>
-        <h2>Hagamos que su detalle sea inolvidable.</h2>
-        <p>Cuéntenos la ocasión, la cantidad de cajas y la fecha que tiene en mente. Le ayudaremos a revisar las opciones disponibles.</p>
-      </div>
-      <div class="contact-box">
-        <span class="contact-mark" aria-hidden="true">✦</span>
-        <h3>Solicite su cotización</h3>
-        <p>Atención por WhatsApp</p>
-        <a class="btn btn-gold btn-wide" href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quiero%20cotizar%20regalos%20corporativos.%20Mi%20empresa%20es%3A%20____.%20Cantidad%3A%20____.%20Fecha%3A%20____." target="_blank" rel="noopener">WhatsApp · 322 213 0526 <span aria-hidden="true">↗</span></a>
-        <small>La disponibilidad, los tiempos y la personalización se confirman en la cotización.</small>
+    <!-- Sección Corporativa -->
+    <section id="corporativo" class="corporate-section">
+      <div class="corporate-box">
+        <span class="eyebrow">Pedidos Especiales</span>
+        <h2>Obsequios corporativos y eventos</h2>
+        <p>
+          Personalizamos tarjetas, cintas y empaques para fechas especiales, lanzamientos de marca y atención a clientes VIP.
+        </p>
+        <a href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20me%20interesa%20una%20cotizaci%C3%B3n%20corporativa." target="_blank" rel="noopener" class="btn-gold">Solicitar propuesta</a>
       </div>
     </section>
   </main>
 
-  <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de producto" hidden>
+  <!-- Lightbox visor ampliado -->
+  <div id="photo-lightbox" class="lightbox" hidden>
     <div class="lightbox-backdrop" data-lightbox-close></div>
-    <div class="lightbox-card">
-      <button class="lightbox-close" type="button" aria-label="Cerrar vista ampliada" data-lightbox-close>×</button>
-      <div class="lightbox-media">
-        <img class="lightbox-img" src="" alt="">
-        <button class="carousel-btn prev lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
-        <button class="carousel-btn next lightbox-next" type="button" aria-label="Siguiente foto">›</button>
-      </div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar">&times;</button>
+      <button type="button" class="lightbox-prev" aria-label="Foto anterior">&#10094;</button>
+      <img src="" alt="" class="lightbox-img">
+      <button type="button" class="lightbox-next" aria-label="Foto siguiente">&#10095;</button>
       <div class="lightbox-footer">
-        <div>
-          <span class="lightbox-counter">1 / 4</span>
-          <p class="lightbox-caption"></p>
+        <p class="lightbox-caption"></p>
+        <div class="lightbox-meta">
+          <span class="lightbox-counter"></span>
+          <button type="button" class="btn-gold lightbox-quote">Cotizar esta línea</button>
         </div>
-        <button class="btn btn-gold lightbox-quote" type="button">Cotizar esta línea <span aria-hidden="true">↗</span></button>
       </div>
     </div>
   </div>
 
-  <a class="whatsapp-float" href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos." target="_blank" rel="noopener noreferrer" aria-label="Escribir a Rubí Cacao por WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path d="M16 3.2A12.2 12.2 0 0 0 5.5 21.6L4 28l6.6-1.7A12.2 12.2 0 1 0 16 3.2Zm0 22.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.9 1 1-3.8-.3-.4a9.9 9.9 0 1 1 8.6 4.8Zm5.4-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.4Z"/>
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-float" href="https://wa.me/573222130526?text=Hola%20Rub%C3%AD%20Cacao%2C%20quiero%20hacer%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+    <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M16.04 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.74 12.74 0 0 0 6.27 1.64h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.71 12.71 0 0 0 16.04 3.2zm0 23.43h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.69 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
     </svg>
-    <span>WhatsApp</span>
+    <span>Cotizar</span>
   </a>
 
-  <footer class="footer">
-    <a class="brand-badge brand-badge-sm" href="#inicio" aria-label="Rubí Cacao inicio">
-      <img src="1000175554.png" alt="Logo Rubí Cacao">
-    </a>
-    <div>
-      <a href="#productos">Productos</a>
-      <a href="#personalizacion">Personalización</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-    <small>© <span id="year"></span> Rubí Cacao. Regalos que dejan huella.</small>
+  <footer id="contacto" class="site-footer">
+    <p>&copy; <span id="year"></span> Rubí Cacao · Alta Chocolatería Artesanal</p>
   </footer>
 
   <script src="script.js"></script>
