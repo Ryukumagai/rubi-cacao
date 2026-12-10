@@ -1,11 +1,5 @@
 const WHATSAPP = "https://wa.me/573222130526";
 
-const prices = {
-  framore: { 5: 23000, 8: 33000, 12: 45000 },
-  doreva:  { 5: 27000, 8: 37000, 12: 52000 },
-  berrel:  { 5: 25000, 8: 35000, 12: 48000 }
-};
-
 const galleries = {
   framore: [
     { src: "framore1.jpg", caption: "Framore — Presentación 1" },
@@ -38,27 +32,23 @@ const packagingOptions = [
     src: "vaso-pequeno.jpg",
     title: "Vaso pequeño",
     desc: "Formato compacto y práctico para antojos o detalles puntuales con acabados artesanales de Rubí Cacao.",
-    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso pequeño."
+    waText: "Hola Rubí Cacao, quiero consultar la presentación en vaso pequeño."
   },
   {
     src: "vaso-grande.jpg",
     title: "Vaso grande",
     desc: "Presentación generosa en formato vaso para compartir o disfrutar una mayor selección de frutos bañados en chocolate.",
-    waText: "Hola Rubí Cacao, quiero cotizar una presentación en vaso grande."
+    waText: "Hola Rubí Cacao, quiero consultar la presentación en vaso grande."
   },
   {
     src: "caja-grande.jpg",
     title: "Caja grande",
     desc: "Estuche amplio pensado para celebraciones, regalos especiales o entregas con mayor surtido y presencia.",
-    waText: "Hola Rubí Cacao, quiero cotizar una presentación en caja grande."
+    waText: "Hola Rubí Cacao, quiero consultar la presentación en caja grande."
   }
 ];
 
-function formatCOP(value) {
-  return "$ " + Number(value).toLocaleString("es-CO");
-}
-
-function buildWhatsAppURL(line, qty, price) {
+function buildWhatsAppURL(line, qty) {
   const lineNames = {
     framore: "Framore",
     doreva: "Doreva",
@@ -70,9 +60,7 @@ function buildWhatsAppURL(line, qty, price) {
     label +
     " en presentación de " +
     qty +
-    " unidades (" +
-    formatCOP(price) +
-    ").";
+    " unidades.";
   return WHATSAPP + "?text=" + encodeURIComponent(text);
 }
 
@@ -84,13 +72,15 @@ function initIntroScreen() {
   const slide1 = document.getElementById("intro-slide-1");
   const slide2 = document.getElementById("intro-slide-2");
 
-  setTimeout(() => {
+  const slideTimer = setTimeout(() => {
     if (slide1) slide1.classList.remove("is-active");
     if (slide2) slide2.classList.add("is-active");
   }, 1600);
 
   const dismiss = () => {
     if (screen.classList.contains("is-leaving")) return;
+    clearTimeout(slideTimer);
+    clearTimeout(autoDismissTimer);
     screen.classList.add("is-leaving");
     screen.setAttribute("aria-hidden", "true");
     setTimeout(() => {
@@ -98,7 +88,8 @@ function initIntroScreen() {
     }, 950);
   };
 
-  setTimeout(dismiss, 3800);
+  const autoDismissTimer = setTimeout(dismiss, 3800);
+  screen.addEventListener("click", dismiss);
 }
 
 /* Menú de navegación móvil */
@@ -127,34 +118,23 @@ function initCarouselsAndQuantityButtons() {
   document.querySelectorAll(".product-card").forEach((card) => {
     const line = card.dataset.line;
     const photos = galleries[line] || [];
-    const priceEl = card.querySelector("[data-price]");
     const orderBtn = card.querySelector("[data-order]");
     const qtyGroup = card.querySelector(`[data-line-qty="${line}"]`);
     const qtyButtons = qtyGroup ? qtyGroup.querySelectorAll(".qty-btn") : [];
 
-    let currentQty = 5;
-
-    const updatePrice = () => {
-      if (!priceEl) return;
-      const linePrices = prices[line] || {};
-      const amount = linePrices[currentQty] || 0;
-      priceEl.textContent = formatCOP(amount);
-    };
+    let currentQty = Number(card.querySelector(".qty-btn.active")?.dataset.qty) || 5;
 
     qtyButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         qtyButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentQty = Number(btn.dataset.qty) || 5;
-        updatePrice();
       });
     });
 
     if (orderBtn) {
       orderBtn.addEventListener("click", () => {
-        const linePrices = prices[line] || {};
-        const amount = linePrices[currentQty] || 0;
-        const url = buildWhatsAppURL(line, currentQty, amount);
+        const url = buildWhatsAppURL(line, currentQty);
         window.open(url, "_blank", "noopener");
       });
     }
@@ -167,9 +147,8 @@ function initCarouselsAndQuantityButtons() {
     const nextBtn = carousel.querySelector(".carousel-btn.next");
     const counter = carousel.querySelector(".carousel-counter");
 
-    carouselStates[line] = { index: 0, photos };
+    carouselStates[line] = { index: 0, photos, setSlide: null };
 
-    // Creamos los puntos dinámicamente si hay más de una foto
     const dotsWrap = carousel.querySelector(".carousel-dots");
     const dots = [];
     if (dotsWrap && photos.length > 1) {
@@ -189,11 +168,12 @@ function initCarouselsAndQuantityButtons() {
     }
 
     function setSlide(targetLine, newIndex) {
-      const linePhotos = carouselStates[targetLine]?.photos || [];
+      const state = carouselStates[targetLine];
+      const linePhotos = state?.photos || [];
       const total = linePhotos.length;
       if (total === 0) return;
       const target = ((newIndex % total) + total) % total;
-      carouselStates[targetLine].index = target;
+      state.index = target;
 
       if (img) {
         img.classList.add("is-fading");
@@ -210,6 +190,8 @@ function initCarouselsAndQuantityButtons() {
 
       dots.forEach((d, idx) => d.classList.toggle("active", idx === target));
     }
+
+    carouselStates[line].setSlide = (idx) => setSlide(line, idx);
 
     if (prevBtn) {
       prevBtn.addEventListener("click", (e) => {
@@ -230,8 +212,6 @@ function initCarouselsAndQuantityButtons() {
         openLightbox(line, carouselStates[line].index);
       });
     }
-
-    updatePrice();
   });
 }
 
@@ -314,6 +294,10 @@ function initLightbox() {
     }
     if (caption) caption.textContent = item.caption;
     if (counter) counter.textContent = (lightboxIndex + 1) + " / " + photos.length;
+
+    if (carouselStates[lightboxLine]?.setSlide) {
+      carouselStates[lightboxLine].setSlide(lightboxIndex);
+    }
   }
 
   window.openLightbox = function (line, index) {
@@ -352,8 +336,7 @@ function initLightbox() {
       const activeCard = document.querySelector(`.product-card[data-line="${lightboxLine}"]`);
       const activeBtn = activeCard ? activeCard.querySelector(".qty-btn.active") : null;
       const qty = activeBtn ? Number(activeBtn.dataset.qty) || 5 : 5;
-      const amount = (prices[lightboxLine] && prices[lightboxLine][qty]) || 0;
-      const url = buildWhatsAppURL(lightboxLine, qty, amount);
+      const url = buildWhatsAppURL(lightboxLine, qty);
       window.open(url, "_blank", "noopener");
     });
   }
